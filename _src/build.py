@@ -265,7 +265,7 @@ def home():
 </div></section>
 <section class="sec pq-feats" style="padding-top:0"><div class="pq-wrap">
 {feature('Accommodation', 'The Lodge &middot; from R750 per room',
-  'Superior rooms for two and family rooms for up to four, each with a king-size bed, DSTV, air conditioning, uncapped Wi-Fi and daily housekeeping. A peaceful home-away-from-home for travellers, families and business guests alike.',
+  'Superior rooms for two and family rooms for up to four, each with a king-size bed, TV box, air conditioning, uncapped Wi-Fi and daily housekeeping. A peaceful home-away-from-home for travellers, families and business guests alike.',
   img(E('guest-reading-bed'), 'A guest relaxing in bed at Eden Lodge', w=1280),
   (ACC, 'Book Accommodation'), pq='season')}
 {two_up(
@@ -277,7 +277,7 @@ def home():
    G(30), 'Loaded burger at Eden on the Grill', REST, 'View Menu'))}
 {feature('Kimberley Trampoline Park', 'On the Eden grounds',
   'Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.',
-  '<div class="logo-panel">' + img('/trampoline-park/assets/logo.png', 'Kimberley Trampoline Park', w=900) + '</div>',
+  img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', 'tp-sq', w=1254),
   (TP, 'Book Jump Session'), pq='suites')}
 </div></section>
 {band(E('garden-dining-2'), 'Take refuge', 'In our greenery, <em>away from the crowds</em>', 'A sparkling pool, a braai area and quiet gardens to come back to at the end of the day.')}
@@ -296,10 +296,10 @@ def home():
 
 def accommodation():
     sup = ['Choice of a luxurious king-size bed, or two &frac34; beds on request', 'Private bathroom', 'Uncapped Wi-Fi',
-           'TV with DSTV', 'Air conditioning and ceiling fan', 'Comfortable sitting area and desk',
+           'TV with TV box', 'Air conditioning and ceiling fan', 'Comfortable sitting area and desk',
            'Bar fridge, coffee and tea facilities', 'Daily cleaning service']
     fam = ['A sleeping area with a king-size bed', 'A second area with two &frac34; beds and a corner lounge unit',
-           'En-suite bathroom', 'Uncapped Wi-Fi', 'TV with DSTV', 'Air conditioning and ceiling fan',
+           'En-suite bathroom', 'Uncapped Wi-Fi', 'TV with TV box', 'Air conditioning and ceiling fan',
            'Non-smoking, with a sitting area and desk', 'Bar fridge, coffee and tea facilities', 'Daily cleaning service']
     note = f'<p class="note-box"><strong>Please note:</strong> children aged 0 – 18 are charged 100% of the sharing rate. Check-in from 14:00, check-out by 10:00. Read our <a href="{BOOKP}">booking, payment &amp; house rules policy</a>.</p>'
     price = '<p class="price"><small>Starting from</small>R750 per room</p>'
@@ -322,7 +322,7 @@ def accommodation():
 </div>{strip([E('room-tray'), E('guest-bed-plant'), E('bathroom-shelf'), E('guest-magazine'), E('coffee-station'), E('room-green-throw'), E('room-tray-close'), E('guest-coffee-bed')], 'roomStrip', 'rooms')}</section>
 {cta('Book your stay', 'Reserve a room', 'Contact us to find out more about our accommodation or to make a booking.', CON + '?kind=Accommodation#enquire', 'Book Accommodation')}'''
     page(ACC, 'Accommodation in Kimberley | Eden Lodge',
-         'Superior and family rooms at Eden Lodge in Kimberley from R750 per room: king-size beds, DSTV, air conditioning, uncapped Wi-Fi, pool and secure parking.', c, E('guest-reading-tray'))
+         'Superior and family rooms at Eden Lodge in Kimberley from R750 per room: king-size beds, TV box, air conditioning, uncapped Wi-Fi, pool and secure parking.', c, E('guest-reading-tray'))
 
 def restaurant():
     c = f'''{hero(G(3), '', 'Good food, <em>good company</em>', 'A family-friendly restaurant and sports bar in the heart of Eden.')}
