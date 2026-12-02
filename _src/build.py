@@ -244,7 +244,7 @@ def strip(ids, sid, group):
 
 
 # ---------- pages ----------
-FAC = ['Secure, free parking', 'Braai facilities and a BBQ / picnic area', 'A welcoming bar and lounge',
+FAC = ['Secure, free parking', 'Braai facilities and a BBQ / picnic area', 
        'A refreshing outdoor pool', 'Restaurant',
        'Wi-Fi throughout the property', 'Kimberley Trampoline Park on site']
 
@@ -280,7 +280,7 @@ def home():
 <div class="pq-pic"><div class="reveal settle">{img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', w=1254)}</div></div>
 <div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Book Jump Session</a></p>
 <div class="mini"><div class="mini-top"><a href="{REST}">{img(G(30), 'Loaded burger at the restaurant', w=640)}</a><div><h3><a href="{REST}">Restaurant</a></h3><p class="pq-sub">On the Eden grounds</p></div></div>
-<p>A menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">View Menu</a></p></div></div>
+<p>A menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">Coming Soon</a></p></div></div>
 </div>
 </div></section>
 {band(E('garden-dining-2'), 'Take refuge', 'In our greenery, <em>away from the crowds</em>', 'A sparkling pool, a braai area and quiet gardens to come back to at the end of the day.')}
