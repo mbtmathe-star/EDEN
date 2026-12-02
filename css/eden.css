@@ -595,3 +595,15 @@ img.img-fail{background:var(--mint);min-height:120px;color:transparent}
 .legal td,.legal p,.legal li{overflow-wrap:anywhere}
 .legal table{max-width:100%}
 @media (max-width:480px){.legal td{display:block;padding:4px 0}}
+/* holiday hours notice */
+.holiday{background:var(--mint);border-top:1px solid var(--mint-deep);border-bottom:1px solid var(--mint-deep);padding-block:clamp(40px,5vw,70px)}
+.holiday[hidden]{display:none}
+.holiday-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
+.holiday h2{font-size:clamp(32px,3.4vw,48px);margin-bottom:12px}
+.holiday p{margin:0}
+.holiday small{color:var(--muted);font-size:14px}
+.holiday dl{margin:0}
+.holiday dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--mint-deep)}
+.holiday dl div:last-child{border-bottom:0}
+.holiday dt{color:var(--ink);font-weight:400}.holiday dd{margin:0}
+@media (max-width:760px){.holiday-in{grid-template-columns:1fr}}

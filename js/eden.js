@@ -270,5 +270,8 @@
     d.querySelectorAll('.gal-group').forEach(function (g) { gio.observe(g); });
   }
 
+  /* seasonal notices hide themselves after their date */
+  d.querySelectorAll('[data-until]').forEach(function (n) { if (new Date() > new Date(n.getAttribute('data-until') + 'T23:59:59')) n.hidden = true; });
+
   var y = d.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 })();

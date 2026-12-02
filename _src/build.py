@@ -228,6 +228,17 @@ def cta(script, h2, text, href, label):
 def ticks(items, cols=False):
     return f'<ul class="ticks{" cols" if cols else ""}">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
+HOLIDAY = ('20 December 2026 &ndash; early January 2027', [('Monday', 'Closed'), ('Tuesday &ndash; Friday', '10:00 &ndash; 21:00'), ('Saturday', '09:00 &ndash; 21:00'), ('Sunday', '10:30 &ndash; 17:00')])
+
+def holiday():
+    """Holiday hours notice; hides itself after data-until. Set HOLIDAY = None to remove it."""
+    if not HOLIDAY:
+        return ''
+    rows = ''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d, h in HOLIDAY[1])
+    return f'''<section class="holiday" data-until="2027-01-31" aria-label="Holiday hours"><div class="wrap holiday-in">
+<div><h2>Holiday hours</h2><p>{HOLIDAY[0]}<br><small>Exact end date to be confirmed.</small></p></div>
+<dl>{rows}</dl></div></section>'''
+
 def hours_dl():
     return ('<dl><dt>Wed &amp; Thu</dt><dd>4pm – 9pm</dd><dt>Fri &amp; Sat</dt><dd>12pm – 9pm</dd>'
             '<dt>Sun – Tue</dt><dd>Closed</dd></dl>')
@@ -286,6 +297,7 @@ def home():
 <a class="btn" href="{MAP}" target="_blank" rel="noopener">Get Directions {ARROW}</a></div>
 <div class="find-map rv d1"><iframe title="Map to Eden Lodge, 112 Landbou Road, Kimberley" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></section>
+{holiday()}
 {cta('Your stay awaits', 'Contact Eden today', 'Send us your dates and we will confirm availability, rates and anything else you need.', CON + '#enquire', 'Make an enquiry')}
 </div>'''
     page(HOME, 'Eden Lodge, Restaurant &amp; Conference Centre in Kimberley',
@@ -318,6 +330,7 @@ def accommodation():
 <section class="sec mint tight"><div class="wrap">
 <div class="head-row sec-head rv" style="margin-bottom:34px"><div><span class="eyebrow">The rooms</span><h2 class="h3">A closer look</h2></div><div class="strip-nav" data-strip="roomStrip"><button type="button" data-dir="prev" aria-label="Previous photos">&#8592;</button><button type="button" data-dir="next" aria-label="Next photos">&#8594;</button></div></div>
 </div>{strip([E('room-tray'), E('guest-bed-plant'), E('bathroom-shelf'), E('guest-magazine'), E('coffee-station'), E('room-green-throw'), E('room-tray-close'), E('guest-coffee-bed')], 'roomStrip', 'rooms')}</section>
+{holiday()}
 {cta('Book your stay', 'Reserve a room', 'Contact us to find out more about our accommodation or to make a booking.', CON + '?kind=Accommodation#enquire', 'Book Accommodation')}'''
     page(ACC, 'Accommodation in Kimberley | Eden Lodge',
          'Superior and family rooms at Eden Lodge in Kimberley from R790 per room: king-size beds, TV box, air conditioning, uncapped Wi-Fi, pool and secure parking.', c, E('guest-reading-tray'))
@@ -369,6 +382,7 @@ def conferences():
 {band(E('hall-14'), 'Style &amp; service', 'The perfect blend of <em>style and function</em>')}
 <section class="sec"><div class="wrap">
 <div class="acc-wrap"><div class="acc-head rv"><h2 class="h3">Everything for a seamless event</h2><p>Every venue comes with the support and extras you need, so you can focus on your guests.</p></div><div class="acc rv d1"><details class="acc-item" open><summary><span class="num">01</span><span class="t">Audio-visual</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Modern sound, projection and video systems in every venue.</p></div></details><details class="acc-item"><summary><span class="num">02</span><span class="t">Catering</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Tailored menus from our own kitchen, from coffee breaks to banquets.</p></div></details><details class="acc-item"><summary><span class="num">03</span><span class="t">Support</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>A dedicated team on hand to help set up and run your day.</p></div></details><details class="acc-item"><summary><span class="num">04</span><span class="t">Accommodation</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Rooms on site for delegates, speakers and wedding guests.</p></div></details><details class="acc-item"><summary><span class="num">05</span><span class="t">Parking</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Secure, free parking for all your guests.</p></div></details><details class="acc-item"><summary><span class="num">06</span><span class="t">Location</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>5km from Kimberley Airport and 3km from the Diamond Pavilion Mall.</p></div></details></div></div></div></div></section>
+{holiday()}
 {cta('Plan your event', 'Enquire on availability', 'Contact us to find out more about our venues or to make a booking.', CON + '?kind=Conference%20or%20event#enquire', 'Enquire on Availability')}'''
     page(CONF, 'Conference &amp; Function Venues in Kimberley | Eden',
          'Conference and function venues in Kimberley for conferences, weddings, live music and meetings, with audio-visual, catering and accommodation on site.', c, E('hall-07'))
@@ -402,6 +416,7 @@ def contact():
 <div class="rv d1"><span class="eyebrow">Hours</span><h3>When to find us</h3><dl><dt>Office</dt><dd>Mon – Fri, 9am – 4pm</dd></dl><p style="margin:14px 0 6px;color:var(--ink)">Restaurant</p>{hours_dl()}</div>
 <div class="rv d2"><span class="eyebrow">Physical address</span><h3>112 Landbou Road</h3><p>South Ridge, Kimberley, 8301<br>South Africa</p><a class="link" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
 </div></div></section>
+{holiday()}
 <section class="sec mint" id="enquire"><div class="wrap">
 <div class="split"><div class="split-txt rv"><span class="script">Let us contact you</span><h2>Send an enquiry</h2><span class="rule"></span><p>Share a few details and our team will get back to you to confirm availability and rates.</p><p>Prefer to chat? <a class="link" href="{WA}">WhatsApp us</a></p></div>
 <form id="enquiryForm" class="rv d1" method="post" action="https://formsubmit.co/contact@welcometoeden.co.za" novalidate>
@@ -449,6 +464,7 @@ def cafe():
 <p class="lead">With its cosy atmosphere and flexible layout, Eden Caf&eacute; offers the best of both worlds &ndash; a delightful daytime coffee experience and a charming venue for celebrating life&rsquo;s special moments.</p>
 <p class="sig">Eden Caf&eacute; &ndash; Your favourite coffee spot by day, your special event space by night.</p>
 </div></section>
+{holiday()}
 {cta('See you soon', 'Visit Eden Caf&eacute;', 'Call or message us to find out more about the caf&eacute;.', CON + '#enquire', 'Contact Eden')}'''
     page(CAFE, 'Eden Caf&eacute; | Kimberley', 'Eden Café at Eden Est, Kimberley: your favourite coffee spot by day, your special event space by night.', c, E('cafe-day'))
 
@@ -459,7 +475,7 @@ def coming_soon(path, name, photo, line, title, desc, ref=None):
 <p class="lead">We are putting the finishing touches to {ref or name}. In the meantime, our team is happy to help with any questions.</p>
 <p style="margin-top:34px"><a class="btn" href="tel:{TEL}">Call {TEL_H} {ARROW}</a> &nbsp; <a class="btn" href="{WA}">WhatsApp us {ARROW}</a></p>
 <p style="margin-top:22px"><a class="link" href="/">Back to Eden</a></p>
-</div></section>'''
+</div></section>{holiday() if path == REST else ''}'''
     page(path, title, desc, c, photo)
 
 def not_found():
