@@ -383,7 +383,7 @@ def conferences():
 
 GALLERY = [
     ('lodge', 'The Lodge', 'Rest &amp; unwind', [E(n) for n in ('chalets', 'guest-reading-bed', 'room-green-throw', 'guest-bed-plant', 'room-tray', 'guest-coffee-bed', 'bathroom-shelf', 'guest-reading-tray', 'room-green-throw-2', 'guest-magazine', 'coffee-station', 'room-bed-magazine', 'room-tray-close', 'chalets-2', 'chalets-pool', 'chalets-row')]),
-    ('cafe', 'Eden Caf&eacute;', 'My cup runneth over', [E(n) for n in ('cafe-hall', 'lounge-night-2', 'lounge-night')] + [G(2)]),
+    ('cafe', 'Eden Caf&eacute;', 'My cup runneth over', [E(n) for n in ('cafe-hall', 'lounge-night-2', 'cafe-bar', 'lounge-night', 'cafe-sign')] + [G(2)]),
     ('dining', 'Dining &amp; Bar', 'Restaurant Onsite', [E(n) for n in ('patio-lights',)] + [G(n) for n in (30, 21, 15)] + [E(n) for n in ('garden-dining-2', 'patio-lights-2')] + [G(n) for n in (1, 9, 10, 26)] + [E(n) for n in ('garden-dining', 'garden-night', 'garden-dining-3')] + [G(n) for n in (3, 29)]),
     ('events', 'Events', 'Conferences &amp; celebrations', [E(n) for n in ('hall-07', 'wed-02', 'hall-04', 'wed-03', 'hall-10', 'hall-05', 'wed-01', 'hall-08', 'hall-11', 'hall-12', 'hall-06', 'hall-09', 'hall-13', 'hall-14')] + [G(28)]),
     ('outdoors', 'Outdoors &amp; Play', 'Pool, gardens &amp; play area', [E(n) for n in ('entrance-night-2', 'play-trampoline-night')] + [G(n) for n in (7, 22, 16)] + [E(n) for n in ('playground', 'play-night', 'entrance-night')] + [G(n) for n in (35, 12, 41)]),
@@ -451,7 +451,8 @@ def cafe():
 </div></section>
 <section class="sec pq-feats" style="padding-top:0"><div class="pq-wrap">
 {feature('Settle in', 'The lounge', 'Deep sofas, warm lamplight and walls of brick and timber make it easy to stay a little longer.', img(E('lounge-night'), 'Evening in the lounge at Eden Cafe', w=1280), (CON + '#enquire', 'Make an enquiry'), pq='season')}
-{feature('Under the thatch', 'By day', 'By day the room fills with natural light, with space to gather around the tables or pull up a seat by the fireplace.', img(G(2), 'Eden Cafe in daylight', w=1024), (WA, 'WhatsApp us'), pq='suites')}
+{feature('At the bar', 'Pull up a stool', 'Timber counters, barrel tables and bar stools under the thatch, with room to gather with friends.', img(E('cafe-bar'), 'The bar counter at Eden Cafe', w=1280), (CON + '#enquire', 'Contact us'), pq='suites')}
+{feature('Under the thatch', 'By day', 'By day the room fills with natural light, with space to gather around the tables or pull up a seat by the fireplace.', img(G(2), 'Eden Cafe in daylight', w=1024), (WA, 'WhatsApp us'), pq='season')}
 </div></section>
 {cta('See you soon', 'Visit Eden Caf&eacute;', 'Call or message us to find out more about the caf&eacute;.', CON + '#enquire', 'Contact Eden')}'''
     page(CAFE, 'Eden Caf&eacute; | Kimberley', 'Eden Café in Kimberley: a relaxed lounge under the thatch at Eden, with deep sofas, warm lamplight and a brick fireplace.', c, E('cafe-hall'))
