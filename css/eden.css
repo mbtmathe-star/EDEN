@@ -578,3 +578,9 @@ img[src*="cafe-day"]{object-position:60% 55%}
 /* flipped two-up: big square picture (whole) left, narrow right */
 .pq-two.flip .r .pq-pic{aspect-ratio:1/1}
 @media (max-width:1023px){.pq-two.flip .r{margin-top:0}.pq-two.flip .l{margin-top:60px}}
+/* Trampoline + Restaurant: equal halves, same-size square frames, burger shown whole */
+.pq-two.flip .l,.pq-two.flip .r{width:50%}
+.pq-two.flip .l .pq-pic,.pq-two.flip .r .pq-pic{aspect-ratio:1/1;max-width:none;background:var(--mint)}
+.pq-two.flip .l .pq-pic .reveal{display:grid;place-items:center}
+.pq-two.flip .l .pq-pic img,.pq-two.flip .l .pq-pic .reveal img{width:100%;height:auto;object-fit:contain;align-self:center}
+@media (max-width:1023px){.pq-two.flip .l,.pq-two.flip .r{width:100%}.pq-two.flip .l .pq-pic{aspect-ratio:4/3}}
