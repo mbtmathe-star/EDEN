@@ -276,13 +276,12 @@ def home():
   ('Eden Caf&eacute;', 'My cup runneth over',
    'Settle in under the thatch at Eden Caf&eacute;, with timber tables, natural light and a brick fireplace. A relaxed place to meet, unwind and linger.',
    E('cafe-tables'), 'Tables by the fireplace at Eden Cafe', CAFE, 'Discover Eden Caf&eacute;'))}
-{two_up(
-  ('Kimberley Trampoline Park', 'On the Eden grounds',
-   'Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.',
-   E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', TP, 'Book Jump Session'),
-  ('Restaurant Onsite', 'Restaurant &amp; sports bar',
-   'A fully stocked bar, a pool table and a menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with the big game on screen and daily specials well worth asking about.',
-   G(30), 'Loaded burger at the restaurant onsite', REST, 'View Menu'), flip=True)}
+<div class="pq-feat season tp-row">
+<div class="pq-pic"><div class="reveal settle"><span class="tp-frame">{img(E('trampoline-coming-soon'), '', 'bg', w=640)}{img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', 'fg', w=1254)}</span></div></div>
+<div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Book Jump Session</a></p>
+<div class="mini"><div class="mini-top"><a href="{REST}">{img(G(30), 'Loaded burger at the restaurant onsite', w=640)}</a><div><h3><a href="{REST}">Restaurant Onsite</a></h3><p class="pq-sub">Restaurant &amp; sports bar</p></div></div>
+<p>A fully stocked bar, a pool table and a menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with the big game on screen and daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">View Menu</a></p></div></div>
+</div>
 </div></section>
 {band(E('garden-dining-2'), 'Take refuge', 'In our greenery, <em>away from the crowds</em>', 'A sparkling pool, a braai area and quiet gardens to come back to at the end of the day.')}
 <section class="sec find"><div class="wrap find-in">
