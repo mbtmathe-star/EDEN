@@ -18,6 +18,7 @@ CONF = '/p13/conferences/conference-and-function-venues-in-kimberley/'
 GAL = '/gallery/'
 CON = '/p3/contact-us/contact-eden-lodge,-restaurant-and-conference-centre/'
 TP = '/trampoline-park/'
+CAFE = '/eden-cafe/'
 PRIV = '/p4/privacy-policy.html'
 COOK = '/p4/cookie-policy.html'
 BOOKP = '/p4/booking-policy.html'
@@ -76,7 +77,7 @@ def img(src, alt, cls='', w=None, lazy=True):
 
 
 # ---------- shared layout ----------
-NAV_STAY = [(ACC, 'Accommodation'), (REST, 'Restaurant'), (CONF, 'Conferences &amp; Events'), (TP, 'Trampoline Park')]
+NAV_STAY = [(ACC, 'Accommodation'), (REST, 'Restaurant'), (CAFE, 'Eden Caf&eacute;'), (CONF, 'Conferences &amp; Events'), (TP, 'Trampoline Park')]
 NAV_EDEN = [(HOME, 'Home'), (GAL, 'Photo Gallery'), (CON, 'Contact Us')]
 
 def ver(path):
@@ -244,7 +245,7 @@ def strip(ids, sid, group):
 
 # ---------- pages ----------
 FAC = ['Secure, free parking', 'Braai facilities and a BBQ / picnic area', 'A welcoming bar and lounge',
-       'On-site laundry service', 'A refreshing outdoor pool', 'Eden on the Grill restaurant',
+       'On-site laundry service', 'A refreshing outdoor pool', 'Restaurant onsite',
        'Wi-Fi throughout the property', 'Kimberley Trampoline Park on site']
 
 def two_up(left, right):
@@ -272,9 +273,9 @@ def home():
   ('Conferences &amp; Events', 'Three venues in Kimberley',
    'Live music in the Dynamic Hall, weddings and celebrations in the Reception Space, and focused meetings in the Professional Meeting Room, with audio-visual, catering and a dedicated team to look after every detail.',
    E('hall-10'), 'A dressed table in the Dynamic Hall at Eden', CONF, 'Enquire on Availability'),
-  ('Eden on the Grill', 'Restaurant &amp; sports bar',
+  ('Restaurant Onsite', 'Restaurant &amp; sports bar',
    'A fully stocked bar, a pool table and a menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with the big game on screen and daily specials well worth asking about.',
-   G(30), 'Loaded burger at Eden on the Grill', REST, 'View Menu'))}
+   G(30), 'Loaded burger at the restaurant onsite', REST, 'View Menu'))}
 {feature('Kimberley Trampoline Park', 'On the Eden grounds',
   'Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.',
   img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', 'tp-sq', w=1254),
@@ -328,15 +329,15 @@ def restaurant():
     c = f'''{hero(G(3), '', 'Good food, <em>good company</em>', 'A family-friendly restaurant and sports bar in the heart of Eden.')}
 <section class="sec intro center" id="start"><div class="narrow rv">
 <span class="script">Pull up a chair</span>
-<p class="lead">Eden on the Grill is the perfect spot for a night out with friends or family. Catch up with friends, watch a game, or simply enjoy some good food, with a fully stocked bar and a pool table for any occasion.</p>
+<p class="lead">Our onsite restaurant is the perfect spot for a night out with friends or family. Catch up with friends, watch a game, or simply enjoy some good food, with a fully stocked bar and a pool table for any occasion.</p>
 </div></section>
 <section class="sec" style="padding-top:0" id="menu"><div class="wrap">
 <div class="dine">
-<div class="dine-pic"><div class="reveal">{img(G(21), 'Sharing platter at Eden on the Grill', w=1280)}</div></div>
+<div class="dine-pic"><div class="reveal">{img(G(21), 'Sharing platter at the restaurant onsite', w=1280)}</div></div>
 <div class="dine-txt rv"><h2>Hearty grills &amp; platters</h2><p class="sub">Our menu &middot; daily specials</p>
 <p>Ribs, wings, burgers and generous sharing platters, made to be enjoyed together, with a fully stocked bar, a pool table and the big game on screen. Be sure to ask about the daily specials.</p>
 <a class="btn" href="{CON}?kind=Restaurant%20table#enquire">Reserve a Table {ARROW}</a></div>
-<div class="dine-pic"><div class="reveal">{img(E('lounge-night'), 'The bar and lounge at Eden on the Grill', w=1280)}</div></div>
+<div class="dine-pic"><div class="reveal">{img(E('lounge-night'), 'The bar and lounge at the restaurant onsite', w=1280)}</div></div>
 </div>
 </div></section>
 {band(E('patio-lights'), 'Outdoors', 'Dinner under <em>Kimberley skies</em>')}
@@ -346,8 +347,8 @@ def restaurant():
 <div class="rv d2"><h3>112 Landbou Road</h3><p>South Ridge, Kimberley, 8301</p><a class="link" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
 </div></div></section>
 {cta('See you soon', 'Book a table', 'Contact us for bookings or to find out more about our restaurant and menu.', CON + '?kind=Restaurant%20table#enquire', 'Book a Table')}'''
-    page(REST, 'Eden on the Grill Restaurant | Kimberley',
-         'Eden on the Grill: a family-friendly restaurant and sports bar in Kimberley with a fully stocked bar, pool table, grills and daily specials.', c, G(3))
+    page(REST, 'Restaurant Onsite | Kimberley',
+         'Restaurant Onsite: a family-friendly restaurant and sports bar in Kimberley with a fully stocked bar, pool table, grills and daily specials.', c, G(3))
 
 def conferences():
     def venue(n, title, sub, text, pics, rev=False, cls=''):
@@ -378,7 +379,7 @@ def conferences():
 
 GALLERY = [
     ('lodge', 'The Lodge', 'Rest &amp; unwind', [E(n) for n in ('chalets', 'guest-reading-bed', 'room-green-throw', 'guest-bed-plant', 'room-tray', 'guest-coffee-bed', 'bathroom-shelf', 'guest-reading-tray', 'room-green-throw-2', 'guest-magazine', 'coffee-station', 'room-bed-magazine', 'room-tray-close', 'chalets-2', 'chalets-pool', 'chalets-row')]),
-    ('dining', 'Dining &amp; Bar', 'Eden on the Grill', [E(n) for n in ('lounge-night-2', 'patio-lights')] + [G(n) for n in (30, 21, 15)] + [E(n) for n in ('lounge-night', 'garden-dining-2', 'patio-lights-2')] + [G(n) for n in (1, 9, 10, 26)] + [E(n) for n in ('garden-dining', 'garden-night', 'garden-dining-3')] + [G(n) for n in (2, 3, 29)]),
+    ('dining', 'Dining &amp; Bar', 'Restaurant Onsite', [E(n) for n in ('lounge-night-2', 'patio-lights')] + [G(n) for n in (30, 21, 15)] + [E(n) for n in ('lounge-night', 'garden-dining-2', 'patio-lights-2')] + [G(n) for n in (1, 9, 10, 26)] + [E(n) for n in ('garden-dining', 'garden-night', 'garden-dining-3')] + [G(n) for n in (2, 3, 29)]),
     ('events', 'Events', 'Conferences &amp; celebrations', [E(n) for n in ('hall-07', 'wed-02', 'hall-04', 'wed-03', 'hall-10', 'hall-05', 'wed-01', 'hall-08', 'hall-11', 'hall-12', 'hall-06', 'hall-09', 'hall-13', 'hall-14')] + [G(28)]),
     ('outdoors', 'Outdoors &amp; Play', 'Pool, gardens &amp; play area', [E(n) for n in ('entrance-night-2', 'play-trampoline-night')] + [G(n) for n in (7, 22, 16)] + [E(n) for n in ('playground', 'play-night', 'entrance-night')] + [G(n) for n in (35, 12, 41)]),
 ]
@@ -395,7 +396,7 @@ def gallery():
 <section class="sec"><div class="wrap">{groups}</div></section>
 {cta('Come and see', 'Experience Eden in person', 'We would love to welcome you. Get in touch to plan your stay, meal or event.', CON + '#enquire', 'Make an enquiry')}'''
     page(GAL, 'Photo Gallery | Eden Lodge, Restaurant &amp; Conference Centre',
-         'Photos of Eden Lodge, Eden on the Grill restaurant, the conference venues and gardens in Kimberley.', c, E('guest-bed-plant'))
+         'Photos of Eden Lodge, the onsite restaurant, the conference venues and gardens in Kimberley.', c, E('guest-bed-plant'))
 
 def contact():
     c = f'''{hero(E('entrance-night-2'), 'Contact us', 'We look forward <em>to welcoming you</em>', 'Eden Lodge, Restaurant and Conference Centre, Kimberley.', cue=False)}
@@ -437,11 +438,11 @@ def legal(path, title, src, heading=None):
     page(path, f'{title} | Eden Guest House and Conference Centre', f'{title} for Eden Guest House and Conference Centre, Kimberley.', c, plain=True)
 
 
-def coming_soon(path, name, photo, line, title, desc):
+def coming_soon(path, name, photo, line, title, desc, ref=None):
     c = f'''{hero(photo, '', name + ' <em>coming soon</em>', line, full=True, cue=False)}
 <section class="sec intro center"><div class="narrow rv">
 <span class="script">Watch this space</span>
-<p class="lead">We are putting the finishing touches to {name}. In the meantime, our team is happy to help with any questions.</p>
+<p class="lead">We are putting the finishing touches to {ref or name}. In the meantime, our team is happy to help with any questions.</p>
 <p style="margin-top:34px"><a class="btn" href="tel:{TEL}">Call {TEL_H} {ARROW}</a> &nbsp; <a class="btn" href="{WA}">WhatsApp us {ARROW}</a></p>
 <p style="margin-top:22px"><a class="link" href="/">Back to Eden</a></p>
 </div></section>'''
@@ -450,8 +451,10 @@ def coming_soon(path, name, photo, line, title, desc):
 if __name__ == '__main__':
     pol = os.path.join(os.path.dirname(__file__), 'policies')
     home(); accommodation(); conferences(); gallery(); contact()
-    coming_soon(REST, 'Eden on the Grill', G(3), 'Our restaurant and sports bar page is on its way.',
-                'Eden on the Grill | Coming Soon', 'Eden on the Grill restaurant and sports bar in Kimberley. Page coming soon.')
+    coming_soon(REST, 'Restaurant Onsite', G(3), 'Our restaurant and sports bar page is on its way.',
+                'Restaurant Onsite | Eden | Coming Soon', 'Restaurant and sports bar onsite at Eden, Kimberley. Page coming soon.', ref='our onsite restaurant')
+    coming_soon(CAFE, 'Eden Caf&eacute;', E('garden-dining-3'), 'Our caf&eacute; page is on its way.',
+                'Eden Caf&eacute; | Coming Soon', 'Eden Café at Eden, Kimberley. Page coming soon.')
     coming_soon(TP, 'Kimberley Trampoline Park', E('play-trampoline-night'), 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
                 'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden, Kimberley. Page coming soon.')
     legal(PRIV, 'Privacy Policy', os.path.join(pol, 'privacy.html'))
