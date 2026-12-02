@@ -270,6 +270,42 @@
     d.querySelectorAll('.gal-group').forEach(function (g) { gio.observe(g); });
   }
 
+  /* Facebook video: loads only when scrolled near, plays muted once; the button restarts it with sound */
+  var fv = d.querySelector('.fbv');
+  if (fv && 'IntersectionObserver' in window) {
+    var fb = fv.querySelector('button'), pl = null, seen = false, started = false, heard = false;
+    var begin = function () { if (pl && seen && !started) { started = true; pl.mute(); pl.play(); } };
+    var loadSdk = function () {
+      if (window.FB) return;
+      window.fbAsyncInit = function () {
+        FB.init({ xfbml: true, version: 'v21.0' });
+        FB.Event.subscribe('xfbml.ready', function (m) {
+          if (m.type !== 'video') return;
+          pl = m.instance; fb.hidden = false;
+          pl.subscribe('finishedPlaying', function () { fb.hidden = false; fb.textContent = 'Replay'; });
+          begin();
+        });
+      };
+      /* let Facebook's player start by itself and switch sound on after the tap */
+      new MutationObserver(function (_, o) {
+        var f = fv.querySelector('iframe'); if (!f || /autoplay/.test(f.allow)) return;
+        o.disconnect(); f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+        if (f.src) f.src = f.src;
+      }).observe(fv, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+      var sc = d.createElement('script'); sc.src = 'https://connect.facebook.net/en_GB/sdk.js'; sc.async = true; sc.crossOrigin = 'anonymous';
+      d.head.appendChild(sc);
+    };
+    fb.addEventListener('click', function () {
+      if (!pl) return;
+      heard = true; pl.unmute(); pl.setVolume(1); pl.seek(0); pl.play(); fb.hidden = true;
+    });
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { loadSdk(); o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(fv);
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting; begin();
+      if (!seen && started && !heard && pl) pl.pause(); else if (seen && started && !heard && pl && fb.textContent !== 'Replay') pl.play();
+    }, { threshold: 0.5 }).observe(fv.querySelector('.fbv-frame'));
+  }
+
   /* seasonal notices hide themselves after their date */
   d.querySelectorAll('[data-until]').forEach(function (n) { if (new Date() > new Date(n.getAttribute('data-until') + 'T23:59:59')) n.hidden = true; });
 

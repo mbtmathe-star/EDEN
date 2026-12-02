@@ -468,8 +468,17 @@ def cafe():
 {cta('See you soon', 'Visit Eden Caf&eacute;', 'Call or message us to find out more about the caf&eacute;.', CON + '#enquire', 'Contact Eden')}'''
     page(CAFE, 'Eden Caf&eacute; | Kimberley', 'Eden Café at Eden Est, Kimberley: your favourite coffee spot by day, your special event space by night.', c, E('cafe-day'))
 
-def coming_soon(path, name, photo, line, title, desc, ref=None):
+def fb_video(url, label):
+    """Facebook video, centred: plays muted once when scrolled to, with a tap-for-sound button."""
+    return f'''<section class="sec fbv" aria-label="{label}"><div class="fbv-in">
+<div class="fbv-frame"><div class="fb-video" data-href="{url}" data-width="auto" data-show-text="false" data-allowfullscreen="true" data-autoplay="false"></div></div>
+<div class="fbv-ctl"><button class="btn solid" type="button" hidden>Tap for sound</button>
+<a class="link" href="{url}" target="_blank" rel="noopener">Watch on Facebook</a></div>
+</div></section>'''
+
+def coming_soon(path, name, photo, line, title, desc, ref=None, video=''):
     c = f'''{hero(photo, '', name + ' <em>coming soon</em>', line, full=True, cue=False)}
+{video}
 <section class="sec intro center"><div class="narrow rv">
 <span class="script">Watch this space</span>
 <p class="lead">We are putting the finishing touches to {ref or name}. In the meantime, our team is happy to help with any questions.</p>
@@ -501,7 +510,7 @@ if __name__ == '__main__':
                 'Restaurant | Eden | Coming Soon', 'The restaurant at Eden in Kimberley: hearty grills, ribs and sharing platters in a relaxed, family-friendly setting. Page coming soon; call or WhatsApp us.', ref='our restaurant')
     cafe()
     coming_soon(TP, 'Kimberley Trampoline Park', E('play-trampoline-night'), 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
-                'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden: jump sessions, birthday parties and group bookings for the whole family. Coming soon; call or WhatsApp us.')
+                'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden: jump sessions, birthday parties and group bookings for the whole family. Coming soon; call or WhatsApp us.', video=fb_video('https://www.facebook.com/reel/1087522283687919', 'Kimberley Trampoline Park announcement video'))
     legal(PRIV, 'Privacy Policy', os.path.join(pol, 'privacy.html'))
     legal(COOK, 'Cookie Policy', os.path.join(pol, 'cookie.html'))
     legal(BOOKP, 'Booking Policy', os.path.join(pol, 'booking.html'), 'Accommodation: Booking, Payment &amp; House Rules')
