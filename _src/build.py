@@ -50,7 +50,7 @@ def web(src, w=900):
     """Web-sized copy of an /uploads photo (keeps aspect). Returns its URL."""
     name, ext = os.path.splitext(os.path.basename(src))
     png = ext.lower() == '.png'
-    out = f'img/g/{name}-{w}.{"png" if png else "jpg"}'
+    out = f'img/g/{name}-{w}.webp'
     if not os.path.exists(out):
         os.makedirs('img/g', exist_ok=True)
         im = Image.open(src.lstrip('/'))
@@ -59,10 +59,7 @@ def web(src, w=900):
             im = im.crop(im.getchannel('A').getbbox())
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        if png:
-            im.save(out, optimize=True)
-        else:
-            im.save(out, quality=80, optimize=True, progressive=True)
+        im.save(out, quality=78, method=6)
     return '/' + out
 
 def size(src):
@@ -86,7 +83,7 @@ def ver(path):
 ARROW = '<span class="arr" aria-hidden="true"></span>'
 
 def head(title, desc, path, hero_img=None):
-    pre = f'<link rel="preload" as="image" href="{hero_img}">' if hero_img else ''
+    pre = f'<link rel="preload" as="image" href="{web(hero_img, 1600)}">' if hero_img else ''
     return f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -100,14 +97,12 @@ def head(title, desc, path, hero_img=None):
 <meta property="og:image" content="{SITE}{hero_img or G(7)}">
 <meta name="theme-color" content="#336633">
 <link rel="icon" href="/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<script>(function(h){{var r=function(){{h.classList.add('fonts-ready')}};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(r);setTimeout(r,2500)}})(document.documentElement)</script>
+<link rel="apple-touch-icon" href="/img/favicon.png">
+<script src="/js/boot.js?v={ver('/js/boot.js')}"></script>
+<link rel="stylesheet" href="/css/fonts.css?v={ver('/css/fonts.css')}">
 <link rel="stylesheet" href="/css/eden.css?v={ver('/css/eden.css')}">
 {pre}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWD577N0KL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-WWD577N0KL');gtag('config','AW-16936927334');</script>
 </head>'''
 
 def header(path, plain=False):
@@ -138,7 +133,7 @@ def header(path, plain=False):
 <h2>Plan your visit</h2>
 <p class="note">Tell us what you have in mind and we will confirm availability with you directly.</p>
 <form id="bookForm" action="{CON}">
-<label class="field"><span>I would like to book</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Conference or event</option><option>Trampoline Park</option></select></label>
+<label class="field"><span>I would like to book</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Eden Café</option><option>Conference or event</option><option>Trampoline Park</option></select></label>
 <div class="dates row2"><label class="field"><span class="lbl-in">Check-in</span><input type="date" name="arrive"></label><label class="field"><span class="lbl-out">Check-out</span><input type="date" name="depart"></label></div>
 <label class="field dates"><span>Guests</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 – 10</option><option>10 – 50</option><option>50+</option></select></label>
 <p class="note-box bk-note"><strong>Please note:</strong> children aged 0 – 18 are charged 100% of the sharing rate. A 50% deposit secures your booking; see our <a href="{BOOKP}">booking policy</a>.</p>
@@ -163,7 +158,7 @@ def footer():
 <div class="ftr-bot"><span>&copy; <span id="yr">2026</span> Eden Est. All rights reserved.</span><nav aria-label="Legal"><a href="{BOOKP}">Booking Policy</a><a href="{PRIV}">Privacy Policy</a><a href="{COOK}">Cookie Policy</a></nav></div>
 </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/js/lenis.min.js?v={ver('/js/lenis.min.js')}" defer></script>
 <script src="/js/eden.js?v={ver('/js/eden.js')}" defer></script>
 </body>
 </html>
@@ -184,7 +179,7 @@ def page(path, title, desc, content, hero_img=None, plain=False):
 def hero(src, eyebrow, h1, sub='', full=False, cue=True, cls=''):
     lines = ''.join(f'<span class="ln"><span>{l}</span></span>' for l in re.split(r'\s+(?=<em>)', h1))
     return f'''<section class="hero{'' if full else ' sub'}{(' ' + cls) if cls else ''}">
-{img(src, '', 'hero-img', lazy=False)}
+{img(src, '', 'hero-img', w=1600, lazy=False)}
 <div class="hero-c">
 <h1>{lines}</h1>
 {f'<p class="hero-sub">{sub}</p>' if sub else ''}
@@ -220,7 +215,7 @@ def marquee(srcs, alt='Eden'):
 
 def band(src, script, h2, sub=''):
     return f'''<section class="band">
-{img(src, '', w=None)}
+{img(src, '', w=1600)}
 <div class="band-c rv"><span class="script">{script}</span><h2>{h2}</h2>{f'<p style="margin-top:20px">{sub}</p>' if sub else ''}</div>
 </section>'''
 
@@ -278,7 +273,7 @@ def home():
    E('cafe-tables'), 'Tables by the fireplace at Eden Cafe', CAFE, 'Discover Eden Caf&eacute;'))}
 <div class="pq-feat season tp-row">
 <div class="pq-pic"><div class="reveal settle">{img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', w=1254)}</div></div>
-<div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Book Jump Session</a></p>
+<div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Coming Soon</a></p>
 <div class="mini"><div class="mini-top"><a href="{REST}">{img(G(30), 'Loaded burger at the restaurant', w=640)}</a><div><h3><a href="{REST}">Restaurant</a></h3><p class="pq-sub">On the Eden grounds</p></div></div>
 <p>A menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">Coming Soon</a></p></div></div>
 </div>
@@ -398,7 +393,7 @@ def gallery():
 <section class="sec"><div class="wrap">{groups}</div></section>
 {cta('Come and see', 'Experience Eden in person', 'We would love to welcome you. Get in touch to plan your stay, meal or event.', CON + '#enquire', 'Make an enquiry')}'''
     page(GAL, 'Photo Gallery | Eden Lodge, Restaurant &amp; Conference Centre',
-         'Photos of Eden Lodge, the restaurant, the conference venues and gardens in Kimberley.', c, E('guest-bed-plant'))
+         'Photo gallery of Eden in Kimberley: the lodge and rooms, Eden Café, the restaurant, conferences and events, the pool, gardens and play area.', c, E('guest-bed-plant'))
 
 def contact():
     c = f'''{hero(E('entrance-night-2'), 'Contact us', 'We look forward <em>to welcoming you</em>', 'Eden Lodge, Restaurant and Conference Centre, Kimberley.', cue=False)}
@@ -409,14 +404,14 @@ def contact():
 </div></div></section>
 <section class="sec mint" id="enquire"><div class="wrap">
 <div class="split"><div class="split-txt rv"><span class="script">Let us contact you</span><h2>Send an enquiry</h2><span class="rule"></span><p>Share a few details and our team will get back to you to confirm availability and rates.</p><p>Prefer to chat? <a class="link" href="{WA}">WhatsApp us</a></p></div>
-<form id="enquiryForm" class="rv d1" novalidate>
+<form id="enquiryForm" class="rv d1" method="post" action="https://formsubmit.co/contact@welcometoeden.co.za" novalidate>
 <input type="hidden" name="_subject" value="Website enquiry - Eden Lodge, Restaurant and Conference Centre">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <label class="hp" aria-hidden="true">Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-<div class="row2"><label class="field"><span>Your name *</span><input name="Name" required maxlength="80" autocomplete="name"></label><label class="field"><span>Telephone *</span><input name="Telephone" type="tel" required maxlength="40" autocomplete="tel"></label></div>
+<div class="row2"><label class="field"><span>Your name *</span><input name="Name" required maxlength="80" autocomplete="name"></label><label class="field"><span>Telephone *</span><input name="Telephone" type="tel" inputmode="tel" required maxlength="20" pattern="[0-9+\\(\\) \\-]{{7,20}}" title="Please enter a valid phone number" autocomplete="tel"></label></div>
 <div class="row2"><label class="field"><span>Email *</span><input name="email" type="email" required maxlength="125" autocomplete="email"></label><label class="field"><span>City / Town *</span><input name="City/Town" required maxlength="125" autocomplete="address-level2"></label></div>
-<div class="row2"><label class="field"><span>Enquiry about</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Conference or event</option><option>Trampoline Park</option><option>Something else</option></select></label><label class="field"><span>Guests</span><select name="guests"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 – 10</option><option>10 – 50</option><option>50+</option></select></label></div>
+<div class="row2"><label class="field"><span>Enquiry about</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Eden Café</option><option>Conference or event</option><option>Trampoline Park</option><option>Something else</option></select></label><label class="field"><span>Guests</span><select name="guests"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 – 10</option><option>10 – 50</option><option>50+</option></select></label></div>
 <div class="row2"><label class="field"><span>Arrival / date</span><input type="date" name="arrive"></label><label class="field"><span>Departure</span><input type="date" name="depart"></label></div>
 <label class="field"><span>Your enquiry</span><textarea name="Enquiry" maxlength="2000"></textarea></label>
 <button class="btn solid" type="submit">Submit enquiry {ARROW}</button>
@@ -437,7 +432,7 @@ def legal(path, title, src, heading=None):
 <span class="eyebrow">Eden Est.</span><h1 class="h2">{heading or title}</h1><span class="rule"></span>
 {body}
 </div></section>'''
-    page(path, f'{title} | Eden Guest House and Conference Centre', f'{title} for Eden Guest House and Conference Centre, Kimberley.', c, plain=True)
+    page(path, f'{title} | Eden Guest House and Conference Centre', f'{title} of Eden Guest House and Conference Centre, Kimberley. Read how we look after your booking, your stay and your information.', c, plain=True)
 
 
 def cafe():
@@ -467,14 +462,31 @@ def coming_soon(path, name, photo, line, title, desc, ref=None):
 </div></section>'''
     page(path, title, desc, c, photo)
 
+def not_found():
+    c = f"""<section class="sec intro center" style="padding-top:clamp(150px,18vw,230px)"><div class="narrow">
+<span class="script">Lost your way?</span><h1 class="h2">We could not find that page</h1>
+<p style="margin-top:22px">It may have moved or no longer exist. Let us help you find your way back.</p>
+<p style="margin-top:30px"><a class="btn solid" href="/">Back to home {ARROW}</a> &nbsp; <a class="btn" href="{CON}">Contact us {ARROW}</a></p>
+<p style="margin-top:34px"><a class="link" href="{ACC}">Accommodation</a> &nbsp; <a class="link" href="{CONF}">Conferences</a> &nbsp; <a class="link" href="{CAFE}">Eden Caf&eacute;</a></p>
+</div></section>"""
+    page('/404.html', 'Page Not Found | Eden Lodge, Kimberley', 'This page could not be found on the Eden Lodge website.', c, plain=True)
+    f = open('404.html', encoding='utf8').read()
+    f = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', f)
+    open('404.html', 'w', encoding='utf8', newline='\n').write(f)
+
+def sitemap():
+    urls = [HOME, ACC, REST, CAFE, CONF, TP, GAL, CON, BOOKP, PRIV, COOK]
+    open('sitemap.xml', 'w', encoding='utf8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+
 if __name__ == '__main__':
     pol = os.path.join(os.path.dirname(__file__), 'policies')
     home(); accommodation(); conferences(); gallery(); contact()
     coming_soon(REST, 'Restaurant', G(3), 'Our restaurant page is on its way.',
-                'Restaurant | Eden | Coming Soon', 'Restaurant at Eden, Kimberley. Page coming soon.', ref='our restaurant')
+                'Restaurant | Eden | Coming Soon', 'The restaurant at Eden in Kimberley: hearty grills, ribs and sharing platters in a relaxed, family-friendly setting. Page coming soon; call or WhatsApp us.', ref='our restaurant')
     cafe()
     coming_soon(TP, 'Kimberley Trampoline Park', E('play-trampoline-night'), 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
-                'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden, Kimberley. Page coming soon.')
+                'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden: jump sessions, birthday parties and group bookings for the whole family. Coming soon; call or WhatsApp us.')
     legal(PRIV, 'Privacy Policy', os.path.join(pol, 'privacy.html'))
     legal(COOK, 'Cookie Policy', os.path.join(pol, 'cookie.html'))
     legal(BOOKP, 'Booking Policy', os.path.join(pol, 'booking.html'), 'Accommodation: Booking, Payment &amp; House Rules')
+    not_found(); sitemap()

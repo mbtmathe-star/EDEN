@@ -588,3 +588,10 @@ img[src*="cafe-day"]{object-position:60% 55%}
 .mini-top h3{margin:0 0 10px}
 .pq-feat .mini-top p.pq-sub{margin:0}
 @media (max-width:767px){.mini-top{gap:18px}.mini-top>a{flex-basis:50%}}
+
+/* robustness */
+img.img-fail{background:var(--mint);min-height:120px;color:transparent}
+.btn[disabled]{opacity:.6;cursor:wait}
+.legal td,.legal p,.legal li{overflow-wrap:anywhere}
+.legal table{max-width:100%}
+@media (max-width:480px){.legal td{display:block;padding:4px 0}}

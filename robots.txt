@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /Admin/
-Sitemap: /sitemap.xml
+Allow: /
+Sitemap: https://welcometoeden.co.za/sitemap.xml

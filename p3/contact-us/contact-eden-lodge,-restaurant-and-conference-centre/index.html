@@ -11,14 +11,12 @@
 <meta property="og:image" content="https://welcometoeden.co.za/uploads/eden/entrance-night-2.jpg">
 <meta name="theme-color" content="#336633">
 <link rel="icon" href="/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<script>(function(h){var r=function(){h.classList.add('fonts-ready')};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(r);setTimeout(r,2500)})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/eden.css?v=b1f59bf7">
-<link rel="preload" as="image" href="/uploads/eden/entrance-night-2.jpg">
+<link rel="apple-touch-icon" href="/img/favicon.png">
+<script src="/js/boot.js?v=f9a02594"></script>
+<link rel="stylesheet" href="/css/fonts.css?v=76d0c3cb">
+<link rel="stylesheet" href="/css/eden.css?v=c98d0e64">
+<link rel="preload" as="image" href="/img/g/entrance-night-2-1600.webp">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWD577N0KL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WWD577N0KL');gtag('config','AW-16936927334');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +42,7 @@
 <h2>Plan your visit</h2>
 <p class="note">Tell us what you have in mind and we will confirm availability with you directly.</p>
 <form id="bookForm" action="/p3/contact-us/contact-eden-lodge,-restaurant-and-conference-centre/">
-<label class="field"><span>I would like to book</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Conference or event</option><option>Trampoline Park</option></select></label>
+<label class="field"><span>I would like to book</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Eden Café</option><option>Conference or event</option><option>Trampoline Park</option></select></label>
 <div class="dates row2"><label class="field"><span class="lbl-in">Check-in</span><input type="date" name="arrive"></label><label class="field"><span class="lbl-out">Check-out</span><input type="date" name="depart"></label></div>
 <label class="field dates"><span>Guests</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 – 10</option><option>10 – 50</option><option>50+</option></select></label>
 <p class="note-box bk-note"><strong>Please note:</strong> children aged 0 – 18 are charged 100% of the sharing rate. A 50% deposit secures your booking; see our <a href="/p4/booking-policy.html">booking policy</a>.</p>
@@ -54,7 +52,7 @@
 </div>
 <main id="main">
 <section class="hero sub">
-<img src="/uploads/eden/entrance-night-2.jpg" alt="" width="1280" height="780" class="hero-img">
+<img src="/img/g/entrance-night-2-1600.webp" alt="" width="1280" height="780" class="hero-img">
 <div class="hero-c">
 <h1><span class="ln"><span>We look forward</span></span><span class="ln"><span><em>to welcoming you</em></span></span></h1>
 <p class="hero-sub">Eden Lodge, Restaurant and Conference Centre, Kimberley.</p>
@@ -67,14 +65,14 @@
 </div></div></section>
 <section class="sec mint" id="enquire"><div class="wrap">
 <div class="split"><div class="split-txt rv"><span class="script">Let us contact you</span><h2>Send an enquiry</h2><span class="rule"></span><p>Share a few details and our team will get back to you to confirm availability and rates.</p><p>Prefer to chat? <a class="link" href="https://api.whatsapp.com/send?phone=27603339333">WhatsApp us</a></p></div>
-<form id="enquiryForm" class="rv d1" novalidate>
+<form id="enquiryForm" class="rv d1" method="post" action="https://formsubmit.co/contact@welcometoeden.co.za" novalidate>
 <input type="hidden" name="_subject" value="Website enquiry - Eden Lodge, Restaurant and Conference Centre">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <label class="hp" aria-hidden="true">Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-<div class="row2"><label class="field"><span>Your name *</span><input name="Name" required maxlength="80" autocomplete="name"></label><label class="field"><span>Telephone *</span><input name="Telephone" type="tel" required maxlength="40" autocomplete="tel"></label></div>
+<div class="row2"><label class="field"><span>Your name *</span><input name="Name" required maxlength="80" autocomplete="name"></label><label class="field"><span>Telephone *</span><input name="Telephone" type="tel" inputmode="tel" required maxlength="20" pattern="[0-9+\(\) \-]{7,20}" title="Please enter a valid phone number" autocomplete="tel"></label></div>
 <div class="row2"><label class="field"><span>Email *</span><input name="email" type="email" required maxlength="125" autocomplete="email"></label><label class="field"><span>City / Town *</span><input name="City/Town" required maxlength="125" autocomplete="address-level2"></label></div>
-<div class="row2"><label class="field"><span>Enquiry about</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Conference or event</option><option>Trampoline Park</option><option>Something else</option></select></label><label class="field"><span>Guests</span><select name="guests"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 – 10</option><option>10 – 50</option><option>50+</option></select></label></div>
+<div class="row2"><label class="field"><span>Enquiry about</span><select name="kind"><option>Accommodation</option><option>Restaurant table</option><option>Eden Café</option><option>Conference or event</option><option>Trampoline Park</option><option>Something else</option></select></label><label class="field"><span>Guests</span><select name="guests"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 – 10</option><option>10 – 50</option><option>50+</option></select></label></div>
 <div class="row2"><label class="field"><span>Arrival / date</span><input type="date" name="arrive"></label><label class="field"><span>Departure</span><input type="date" name="depart"></label></div>
 <label class="field"><span>Your enquiry</span><textarea name="Enquiry" maxlength="2000"></textarea></label>
 <button class="btn solid" type="submit">Submit enquiry <span class="arr" aria-hidden="true"></span></button>
@@ -94,7 +92,7 @@
 <div class="ftr-bot"><span>&copy; <span id="yr">2026</span> Eden Est. All rights reserved.</span><nav aria-label="Legal"><a href="/p4/booking-policy.html">Booking Policy</a><a href="/p4/privacy-policy.html">Privacy Policy</a><a href="/p4/cookie-policy.html">Cookie Policy</a></nav></div>
 </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="/js/eden.js?v=1ef8e9b7" defer></script>
+<script src="/js/lenis.min.js?v=79e3a064" defer></script>
+<script src="/js/eden.js?v=4b553303" defer></script>
 </body>
 </html>

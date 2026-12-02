@@ -207,22 +207,44 @@
       var el = ef.querySelector('[name=' + n + ']'); if (el && qs.get(n)) el.value = qs.get(n);
     });
     var msg = ef.querySelector('.form-msg'), btn = ef.querySelector('button[type=submit]');
+    var busy = false;
+    var arr = ef.querySelector('[name=arrive]'), dep = ef.querySelector('[name=depart]'), day = new Date().toISOString().slice(0, 10);
+    arr.min = day; dep.min = day;
+    var checkDates = function () { dep.setCustomValidity(arr.value && dep.value && dep.value < arr.value ? 'Departure must be after arrival.' : ''); };
+    arr.addEventListener('change', checkDates); dep.addEventListener('change', checkDates); checkDates();
+    var last = function (v) { try { if (v === undefined) return +localStorage.getItem('edenLastSend') || 0; localStorage.setItem('edenLastSend', v); } catch (e) { return 0; } };
+    var say = function (cls, t) { msg.className = 'form-msg ' + cls; msg.textContent = t; };
+    /* plain text only: drop control characters and angle brackets, trim */
+    var clean = function (v) { return v.replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g, '').trim(); };
     ef.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (busy) return;
+      ef.querySelectorAll('input:not([type=hidden]):not([type=date]),textarea').forEach(function (i) { i.value = clean(i.value); });
       if (!ef.reportValidity()) return;
-      btn.disabled = true; var label = btn.innerHTML; btn.textContent = 'Sending…';
+      if (ef.querySelector('[name=_honey]').value) return;
+      if (!navigator.onLine) { say('err', 'You appear to be offline. Please check your connection and try again.'); return; }
+      var wait = Math.ceil((60000 - (Date.now() - last())) / 1000);
+      if (wait > 0 && wait <= 60) { say('err', 'Your last enquiry was just sent. Please wait ' + wait + ' seconds before sending another.'); return; }
+      busy = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      var label = Array.prototype.slice.call(btn.childNodes); btn.textContent = 'Sending…';
       msg.className = 'form-msg';
+      var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
       fetch('https://formsubmit.co/ajax/contact@welcometoeden.co.za', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(ef)
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(ef), signal: ctl ? ctl.signal : undefined, credentials: 'omit'
       }).then(function (r) {
-        return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw j; });
+        return r.json().then(function (d2) { if (!r.ok || String(d2.success) === 'false') throw new Error('rejected'); });
       }).then(function () {
-        ef.reset(); msg.className = 'form-msg ok';
-        msg.textContent = 'Thank you! Your enquiry has been sent and we will contact you shortly.';
-      }).catch(function () {
-        msg.className = 'form-msg err';
-        msg.textContent = 'Sorry, your enquiry could not be sent. Please call or WhatsApp us on +27 60 333 9333.';
-      }).then(function () { btn.disabled = false; btn.innerHTML = label; });
+        last(Date.now()); ef.reset();
+        say('ok', 'Thank you! Your enquiry has been sent and we will contact you shortly.');
+      }).catch(function (er) {
+        if (window.gtag) window.gtag('event', 'exception', { description: 'enquiry form: ' + er.name, fatal: false });
+        say('err', er.name === 'AbortError'
+          ? 'This is taking longer than usual and we cannot confirm your enquiry was sent. Please call or WhatsApp us on +27 60 333 9333.'
+          : 'Sorry, your enquiry could not be sent. Please try again, or call or WhatsApp us on +27 60 333 9333.');
+      }).then(function () {
+        clearTimeout(timer); busy = false; btn.disabled = false; btn.removeAttribute('aria-busy');
+        btn.textContent = ''; label.forEach(function (n) { btn.appendChild(n); });
+      });
     });
   }
 
