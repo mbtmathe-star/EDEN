@@ -1,6 +1,6 @@
 /* Enquiry form endpoint. Emails enquiries through Resend.
    Vercel env vars: RESEND_API_KEY (required), ENQUIRY_TO, ENQUIRY_FROM (optional).
-   Without a key it answers 501 and the page sends through FormSubmit instead. */
+   Without a key, or if Resend refuses the email, it answers 501 and the page sends through FormSubmit instead. */
 const hits = new Map();
 const WINDOW = 10 * 60 * 1000, MAX = 5; // per IP, per running instance
 
@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
         html: '<table cellpadding="6">' + rows.map(([k, v]) => '<tr><td valign="top"><b>' + k + '</b></td><td>' + esc(v) + '</td></tr>').join('') + '</table>'
       })
     });
-    if (!r.ok) { console.error('resend', r.status, (await r.text()).slice(0, 200)); return fail(502, 'mail'); }
+    if (!r.ok) { console.error('resend', r.status, (await r.text()).slice(0, 200)); return fail(501, 'mail-refused'); } // definitely not sent: page falls back to FormSubmit
     return res.status(200).json({ success: true });
   } catch (e) { console.error('enquiry', e.name); return fail(502, 'mail'); }
 };
