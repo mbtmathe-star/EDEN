@@ -13,7 +13,7 @@ os.chdir(ROOT)
 
 HOME = '/'
 ACC = '/p11/accommodation/accommodation-in-kimberley/'
-REST = '/p12/restaurant/eden-on-the-grill-restaurant/'
+REST = '/restaurant/'
 CONF = '/p13/conferences/conference-and-function-venues-in-kimberley/'
 GAL = '/gallery/'
 CON = '/p3/contact-us/contact-eden-lodge,-restaurant-and-conference-centre/'
@@ -245,7 +245,7 @@ def strip(ids, sid, group):
 
 # ---------- pages ----------
 FAC = ['Secure, free parking', 'Braai facilities and a BBQ / picnic area', 'A welcoming bar and lounge',
-       'On-site laundry service', 'A refreshing outdoor pool', 'Restaurant onsite',
+       'A refreshing outdoor pool', 'Restaurant',
        'Wi-Fi throughout the property', 'Kimberley Trampoline Park on site']
 
 def two_up(left, right, flip=False):
@@ -265,22 +265,22 @@ def home():
 <p class="quote">&ldquo;Eden promises a memorable experience for all who visit.&rdquo;</p>
 </div></section>
 <section class="sec pq-feats" style="padding-top:0"><div class="pq-wrap">
-{feature('Accommodation', 'The Lodge &middot; from R750 per room',
+{feature('Accommodation', 'The Lodge &middot; from R790 per room',
   'Superior rooms for two and family rooms for up to four, each with a king-size bed, TV box, air conditioning, uncapped Wi-Fi and daily housekeeping. A peaceful home-away-from-home for travellers, families and business guests alike.',
   img(E('guest-reading-bed'), 'A guest relaxing in bed at Eden Lodge', w=1280),
   (ACC, 'Book Accommodation'), pq='season')}
 {two_up(
-  ('Conferences &amp; Events', 'Three venues in Kimberley',
-   'Live music in the Dynamic Hall, weddings and celebrations in the Reception Space, and focused meetings in the Professional Meeting Room, with audio-visual, catering and a dedicated team to look after every detail.',
-   E('hall-10'), 'A dressed table in the Dynamic Hall at Eden', CONF, 'Enquire on Availability'),
+  ('Conferences &amp; Events', 'Venues in Kimberley',
+   'Live music, large events and celebrations in Purpose of Pleasure, and focused meetings and workshops in the VIP Hall, with audio-visual, catering and a dedicated team to look after every detail.',
+   E('hall-10'), 'A dressed event table at Eden', CONF, 'Enquire on Availability'),
   ('Eden Caf&eacute;', 'My cup runneth over',
-   'Settle in under the thatch at Eden Caf&eacute;, with timber tables, natural light and a brick fireplace. A relaxed place to meet, unwind and linger.',
+   'Great coffee, warm hospitality and memorable experiences come together. Your favourite coffee spot by day, your special event space by night.',
    E('cafe-tables'), 'Tables by the fireplace at Eden Cafe', CAFE, 'Discover Eden Caf&eacute;'))}
 <div class="pq-feat season tp-row">
 <div class="pq-pic"><div class="reveal settle">{img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', w=1254)}</div></div>
 <div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Book Jump Session</a></p>
-<div class="mini"><div class="mini-top"><a href="{REST}">{img(G(30), 'Loaded burger at the restaurant onsite', w=640)}</a><div><h3><a href="{REST}">Restaurant Onsite</a></h3><p class="pq-sub">Restaurant &amp; sports bar</p></div></div>
-<p>A fully stocked bar, a pool table and a menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with the big game on screen and daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">View Menu</a></p></div></div>
+<div class="mini"><div class="mini-top"><a href="{REST}">{img(G(30), 'Loaded burger at the restaurant', w=640)}</a><div><h3><a href="{REST}">Restaurant</a></h3><p class="pq-sub">On the Eden grounds</p></div></div>
+<p>A menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">View Menu</a></p></div></div>
 </div>
 </div></section>
 {band(E('garden-dining-2'), 'Take refuge', 'In our greenery, <em>away from the crowds</em>', 'A sparkling pool, a braai area and quiet gardens to come back to at the end of the day.')}
@@ -305,15 +305,15 @@ def accommodation():
            'En-suite bathroom', 'Uncapped Wi-Fi', 'TV with TV box', 'Air conditioning and ceiling fan',
            'Non-smoking, with a sitting area and desk', 'Bar fridge, coffee and tea facilities', 'Daily cleaning service']
     note = f'<p class="note-box"><strong>Please note:</strong> children aged 0 – 18 are charged 100% of the sharing rate. Check-in from 14:00, check-out by 10:00. Read our <a href="{BOOKP}">booking, payment &amp; house rules policy</a>.</p>'
-    price = '<p class="price"><small>Starting from</small>R750 per room</p>'
+    price = lambda r: f'<p class="price"><small>Starting from</small>{r} per room</p>'
     c = f'''{hero(E('guest-reading-tray'), 'Accommodation in Kimberley', 'Your home <em>away from home</em>', 'An exceptional retreat for travellers, families and business professionals alike.')}
 <section class="sec intro center" id="start"><div class="narrow rv">
 <span class="script">Rest well</span>
 <p class="lead">Our rooms are designed with your comfort in mind, with modern amenities for a truly relaxing, stress-free stay. Whether you are planning a short getaway or an extended stay, Eden Lodge is the perfect home-away-from-home.</p>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
-{split(img(E('guest-coffee-bed'), 'A guest with coffee in a Superior room', w=1280), 'Up to 2 adults', 'Superior Rooms', '<p>Thoughtfully appointed to provide a peaceful escape. Each room includes:</p>' + ticks(sup) + price + note, (CON + '?kind=Accommodation#enquire', 'Book a Superior Room'))}
-{split(img(E('room-bed-magazine'), 'Family room at Eden Lodge', w=1280), 'Up to 4 adults', 'Family Rooms', '<p>Versatile living spaces for families and larger groups. Each family room features:</p>' + ticks(fam) + price + note, (CON + '?kind=Accommodation#enquire', 'Book a Family Room'), rev=True)}
+{split(img(E('guest-coffee-bed'), 'A guest with coffee in a Superior room', w=1280), 'Up to 2 adults', 'Superior Rooms', '<p>Thoughtfully appointed to provide a peaceful escape. Each room includes:</p>' + ticks(sup) + price('R790') + note, (CON + '?kind=Accommodation#enquire', 'Book a Superior Room'))}
+{split(img(E('room-bed-magazine'), 'Family room at Eden Lodge', w=1280), 'Up to 4 adults', 'Family Rooms', '<p>Versatile living spaces for families and larger groups. Each family room features:</p>' + ticks(fam) + price('R1300') + note, (CON + '?kind=Accommodation#enquire', 'Book a Family Room'), rev=True)}
 </div></section>
 {band(G(22), 'Unwind', 'A pool, a braai and <em>space to breathe</em>')}
 <section class="sec"><div class="wrap">
@@ -325,21 +325,21 @@ def accommodation():
 </div>{strip([E('room-tray'), E('guest-bed-plant'), E('bathroom-shelf'), E('guest-magazine'), E('coffee-station'), E('room-green-throw'), E('room-tray-close'), E('guest-coffee-bed')], 'roomStrip', 'rooms')}</section>
 {cta('Book your stay', 'Reserve a room', 'Contact us to find out more about our accommodation or to make a booking.', CON + '?kind=Accommodation#enquire', 'Book Accommodation')}'''
     page(ACC, 'Accommodation in Kimberley | Eden Lodge',
-         'Superior and family rooms at Eden Lodge in Kimberley from R750 per room: king-size beds, TV box, air conditioning, uncapped Wi-Fi, pool and secure parking.', c, E('guest-reading-tray'))
+         'Superior and family rooms at Eden Lodge in Kimberley from R790 per room: king-size beds, TV box, air conditioning, uncapped Wi-Fi, pool and secure parking.', c, E('guest-reading-tray'))
 
 def restaurant():
-    c = f'''{hero(G(3), '', 'Good food, <em>good company</em>', 'A family-friendly restaurant and sports bar in the heart of Eden.')}
+    c = f'''{hero(G(3), '', 'Good food, <em>good company</em>', 'A family-friendly restaurant in the heart of Eden.')}
 <section class="sec intro center" id="start"><div class="narrow rv">
 <span class="script">Pull up a chair</span>
-<p class="lead">Our onsite restaurant is the perfect spot for a night out with friends or family. Catch up with friends, watch a game, or simply enjoy some good food, with a fully stocked bar and a pool table for any occasion.</p>
+<p class="lead">Our restaurant is the perfect spot for a night out with friends or family. Catch up with friends or simply enjoy some good food.</p>
 </div></section>
 <section class="sec" style="padding-top:0" id="menu"><div class="wrap">
 <div class="dine">
-<div class="dine-pic"><div class="reveal">{img(G(21), 'Sharing platter at the restaurant onsite', w=1280)}</div></div>
+<div class="dine-pic"><div class="reveal">{img(G(21), 'Sharing platter at the restaurant', w=1280)}</div></div>
 <div class="dine-txt rv"><h2>Hearty grills &amp; platters</h2><p class="sub">Our menu &middot; daily specials</p>
-<p>Ribs, wings, burgers and generous sharing platters, made to be enjoyed together, with a fully stocked bar, a pool table and the big game on screen. Be sure to ask about the daily specials.</p>
+<p>Ribs, wings, burgers and generous sharing platters, made to be enjoyed together. Be sure to ask about the daily specials.</p>
 <a class="btn" href="{CON}?kind=Restaurant%20table#enquire">Reserve a Table {ARROW}</a></div>
-<div class="dine-pic"><div class="reveal">{img(E('lounge-night'), 'The bar and lounge at the restaurant onsite', w=1280)}</div></div>
+<div class="dine-pic"><div class="reveal">{img(E('lounge-night'), 'The bar and lounge at the restaurant', w=1280)}</div></div>
 </div>
 </div></section>
 {band(E('patio-lights'), 'Outdoors', 'Dinner under <em>Kimberley skies</em>')}
@@ -349,17 +349,17 @@ def restaurant():
 <div class="rv d2"><h3>112 Landbou Road</h3><p>South Ridge, Kimberley, 8301</p><a class="link" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
 </div></div></section>
 {cta('See you soon', 'Book a table', 'Contact us for bookings or to find out more about our restaurant and menu.', CON + '?kind=Restaurant%20table#enquire', 'Book a Table')}'''
-    page(REST, 'Restaurant Onsite | Kimberley',
-         'Restaurant Onsite: a family-friendly restaurant and sports bar in Kimberley with a fully stocked bar, pool table, grills and daily specials.', c, G(3))
+    page(REST, 'Restaurant | Kimberley',
+         'Restaurant: a family-friendly restaurant in Kimberley with grills and daily specials.', c, G(3))
 
 def conferences():
     def venue(n, title, sub, text, pics, rev=False, cls=''):
         ph = ''.join(img(p, f'{title}', w=1280 if i == 0 else 640) for i, p in enumerate(pics))
         if not pics:
-            return f'''<div class="venue noimg"><div class="rv"><span class="num">Room {n}</span><h3>{title}</h3><p class="eyebrow" style="margin-bottom:16px">{sub}</p><p>{text}</p></div></div>'''
+            return f'''<div class="venue noimg"><div class="rv"><h3>{title}</h3><p class="eyebrow" style="margin-bottom:16px">{sub}</p><p>{text}</p></div></div>'''
         return f'''<div class="venue{' rev' if rev else ''}{(' ' + cls) if cls else ''}">
 <div class="venue-img{' one' if len(pics) == 1 else ''} rv">{ph}</div>
-<div class="rv d1"><span class="num">Room {n}</span><h3>{title}</h3><p class="eyebrow" style="margin-bottom:16px">{sub}</p><p>{text}</p></div>
+<div class="rv d1"><h3>{title}</h3><p class="eyebrow" style="margin-bottom:16px">{sub}</p><p>{text}</p></div>
 </div>'''
     c = f'''{hero(E('hall-07'), 'Conference &amp; function venues', 'Where every event <em>becomes memorable</em>', 'Versatile spaces, modern amenities and attentive service in Kimberley.')}
 <section class="sec intro center" id="start"><div class="narrow rv">
@@ -367,22 +367,21 @@ def conferences():
 <p class="lead">Perfectly situated for local and international guests, just 5km from Kimberley Airport and 3km from the Diamond Pavilion Mall. Whether you are planning a corporate conference, a wedding reception or a live music event, Eden has the space for it.</p>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
-<div class="sec-head center rv"><span class="eyebrow">Our signature venues</span><h2 class="h2">Three rooms, every occasion</h2></div>
-{venue(1, 'The Dynamic Hall', 'Live music &middot; large events', 'Ideal for live music performances and large-scale events, Room 1 offers a spacious, adaptable layout that encourages interaction and enjoyment. Equipped with audio-visual technology and complemented by comprehensive catering, it transforms effortlessly for corporate functions, private parties or entertainment events.', [E('hall-04'), E('hall-08'), E('hall-12')])}
-{venue(2, 'The Elegant Reception Space', 'Weddings &middot; celebrations', 'Perfect for weddings, family celebrations or business gatherings, Room 2 provides a sophisticated setting with expansive interiors and modern audio and video systems. From custom décor to tailored catering, every detail is designed to create a warm and memorable atmosphere.', [E('wed-02'), E('wed-01'), E('wed-03')], rev=True)}
-{venue(3, 'The Professional Meeting Room', 'Meetings &middot; workshops', 'Designed with productivity in mind, Room 3 is the space for business meetings, presentations and workshops. Its modern design and technology ensure a distraction-free environment, with our technical team on hand for anything you need.', [G(28)], cls='office')}
+<div class="sec-head center rv"><span class="eyebrow">Our signature venues</span><h2 class="h2">Our conference halls</h2></div>
+{venue(1, 'Purpose of Pleasure', 'Live music &middot; large events', 'Ideal for live music performances and large-scale events, Purpose of Pleasure offers a spacious, adaptable layout that encourages interaction and enjoyment. Equipped with audio-visual technology and complemented by comprehensive catering, it transforms effortlessly for corporate functions, private parties or entertainment events.', [E('hall-04'), E('hall-08'), E('hall-12')])}
+{venue(3, 'VIP Hall', 'Meetings &middot; workshops', 'Designed with productivity in mind, the VIP Hall is the space for business meetings, presentations and workshops. Its modern design and technology ensure a distraction-free environment, with our technical team on hand for anything you need.', [G(28)], rev=True, cls='office')}
 </div></section>
 {band(E('hall-14'), 'Style &amp; service', 'The perfect blend of <em>style and function</em>')}
 <section class="sec"><div class="wrap">
 <div class="acc-wrap"><div class="acc-head rv"><h2 class="h3">Everything for a seamless event</h2><p>Every venue comes with the support and extras you need, so you can focus on your guests.</p></div><div class="acc rv d1"><details class="acc-item" open><summary><span class="num">01</span><span class="t">Audio-visual</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Modern sound, projection and video systems in every venue.</p></div></details><details class="acc-item"><summary><span class="num">02</span><span class="t">Catering</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Tailored menus from our own kitchen, from coffee breaks to banquets.</p></div></details><details class="acc-item"><summary><span class="num">03</span><span class="t">Support</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>A dedicated team on hand to help set up and run your day.</p></div></details><details class="acc-item"><summary><span class="num">04</span><span class="t">Accommodation</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Rooms on site for delegates, speakers and wedding guests.</p></div></details><details class="acc-item"><summary><span class="num">05</span><span class="t">Parking</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>Secure, free parking for all your guests.</p></div></details><details class="acc-item"><summary><span class="num">06</span><span class="t">Location</span><i aria-hidden="true"></i></summary><div class="acc-body"><p>5km from Kimberley Airport and 3km from the Diamond Pavilion Mall.</p></div></details></div></div></div></div></section>
 {cta('Plan your event', 'Enquire on availability', 'Contact us to find out more about our venues or to make a booking.', CON + '?kind=Conference%20or%20event#enquire', 'Enquire on Availability')}'''
     page(CONF, 'Conference &amp; Function Venues in Kimberley | Eden',
-         'Three conference and function venues in Kimberley for conferences, weddings, live music and meetings, with audio-visual, catering and accommodation on site.', c, E('hall-07'))
+         'Conference and function venues in Kimberley for conferences, weddings, live music and meetings, with audio-visual, catering and accommodation on site.', c, E('hall-07'))
 
 GALLERY = [
     ('lodge', 'The Lodge', 'Rest &amp; unwind', [E(n) for n in ('chalets', 'guest-reading-bed', 'room-green-throw', 'guest-bed-plant', 'room-tray', 'guest-coffee-bed', 'bathroom-shelf', 'guest-reading-tray', 'room-green-throw-2', 'guest-magazine', 'coffee-station', 'room-bed-magazine', 'room-tray-close', 'chalets-2', 'chalets-pool', 'chalets-row')]),
     ('cafe', 'Eden Caf&eacute;', 'My cup runneth over', [E(n) for n in ('cafe-day', 'cafe-tables', 'cafe-bar', 'cafe-room', 'cafe-sign')]),
-    ('dining', 'Dining &amp; Bar', 'Restaurant Onsite', [E(n) for n in ('patio-lights',)] + [G(n) for n in (30, 21, 15)] + [E(n) for n in ('garden-dining-2', 'patio-lights-2')] + [G(n) for n in (1, 9, 10, 26)] + [E(n) for n in ('garden-dining', 'garden-night', 'garden-dining-3')] + [G(n) for n in (3, 29)]),
+    ('dining', 'Dining', 'Restaurant', [E(n) for n in ('patio-lights',)] + [G(n) for n in (30, 21, 15)] + [E(n) for n in ('garden-dining-2', 'patio-lights-2')] + [G(n) for n in (1, 9, 10, 26)] + [E(n) for n in ('garden-dining', 'garden-night', 'garden-dining-3')] + [G(n) for n in (3, 29)]),
     ('events', 'Events', 'Conferences &amp; celebrations', [E(n) for n in ('hall-07', 'wed-02', 'hall-04', 'wed-03', 'hall-10', 'hall-05', 'wed-01', 'hall-08', 'hall-11', 'hall-12', 'hall-06', 'hall-09', 'hall-13', 'hall-14')] + [G(28)]),
     ('outdoors', 'Outdoors &amp; Play', 'Pool, gardens &amp; play area', [E(n) for n in ('entrance-night-2', 'play-trampoline-night')] + [G(n) for n in (7, 22, 16)] + [E(n) for n in ('playground', 'play-night', 'entrance-night')] + [G(n) for n in (35, 12, 41)]),
 ]
@@ -399,7 +398,7 @@ def gallery():
 <section class="sec"><div class="wrap">{groups}</div></section>
 {cta('Come and see', 'Experience Eden in person', 'We would love to welcome you. Get in touch to plan your stay, meal or event.', CON + '#enquire', 'Make an enquiry')}'''
     page(GAL, 'Photo Gallery | Eden Lodge, Restaurant &amp; Conference Centre',
-         'Photos of Eden Lodge, the onsite restaurant, the conference venues and gardens in Kimberley.', c, E('guest-bed-plant'))
+         'Photos of Eden Lodge, the restaurant, the conference venues and gardens in Kimberley.', c, E('guest-bed-plant'))
 
 def contact():
     c = f'''{hero(E('entrance-night-2'), 'Contact us', 'We look forward <em>to welcoming you</em>', 'Eden Lodge, Restaurant and Conference Centre, Kimberley.', cue=False)}
@@ -442,17 +441,21 @@ def legal(path, title, src, heading=None):
 
 
 def cafe():
-    c = f'''{hero(E('cafe-day'), '', 'Eden <em>Caf&eacute;</em>', 'A relaxed spot under the thatch, right here on the Eden grounds.')}
+    c = f'''{hero(E('cafe-day'), '', 'Eden <em>Caf&eacute;</em>', 'From coffee moments to special occasions')}
 <section class="sec intro center" id="start"><div class="narrow rv">
 <span class="script">My cup runneth over</span>
-<p class="lead">Eden Caf&eacute; is a place to slow down. Meet a friend, bring the family or take a quiet moment for yourself, beneath a soaring thatched roof.</p>
+<p class="lead">Welcome to Eden Caf&eacute;, a charming and inviting space at Eden Est, where great coffee, warm hospitality and memorable experiences come together.</p>
 </div></section>
 <section class="sec pq-feats" style="padding-top:0"><div class="pq-wrap">
-{feature('At the bar', 'Pull up a stool', 'Timber counters, barrel tables and bar stools under the thatch, with room to gather with friends.', img(E('cafe-bar'), 'The bar counter at Eden Cafe', w=1280), (CON + '#enquire', 'Make an enquiry'), pq='season')}
-{feature('Under the thatch', 'Space to gather', 'A high thatched roof, brick walls and plenty of space to sit together, whatever the occasion.', img(E('cafe-room'), 'The main room at Eden Cafe', w=1280), (WA, 'WhatsApp us'), pq='suites')}
+{feature('Coffee by day', 'Relax and unwind', 'During the day, Eden Caf&eacute; serves as a welcoming coffee spot where guests can relax, unwind and enjoy a delicious cup of coffee in a comfortable and peaceful atmosphere. Whether you are meeting a friend, enjoying a quiet moment, having a casual business meeting or simply treating yourself to a coffee break, Eden Caf&eacute; is the perfect place to pause and enjoy the moment.', img(E('cafe-bar'), 'Inside Eden Cafe', w=1280), (WA, 'WhatsApp us'), pq='season')}
+{feature('Events by night', 'Private event venue', 'As the day transitions into evening, our caf&eacute; can be transformed into a beautiful and versatile private event venue, offering a unique setting for intimate gatherings and special occasions. From birthday celebrations, baby showers and bridal showers to business functions, private dinners and small celebrations, Eden Caf&eacute; provides a warm and welcoming space that can be tailored to suit your event.', img(E('cafe-room'), 'The main room at Eden Cafe', w=1280), (CON + '?kind=Conference%20or%20event#enquire', 'Enquire about an event'), pq='suites')}
+</div></section>
+<section class="sec intro center mint"><div class="narrow rv">
+<p class="lead">With its cosy atmosphere and flexible layout, Eden Caf&eacute; offers the best of both worlds &ndash; a delightful daytime coffee experience and a charming venue for celebrating life&rsquo;s special moments.</p>
+<p class="sig">Eden Caf&eacute; &ndash; Your favourite coffee spot by day, your special event space by night.</p>
 </div></section>
 {cta('See you soon', 'Visit Eden Caf&eacute;', 'Call or message us to find out more about the caf&eacute;.', CON + '#enquire', 'Contact Eden')}'''
-    page(CAFE, 'Eden Caf&eacute; | Kimberley', 'Eden Café in Kimberley: a relaxed spot under the thatch at Eden, with timber tables, natural light and a brick fireplace.', c, E('cafe-day'))
+    page(CAFE, 'Eden Caf&eacute; | Kimberley', 'Eden Café at Eden Est, Kimberley: your favourite coffee spot by day, your special event space by night.', c, E('cafe-day'))
 
 def coming_soon(path, name, photo, line, title, desc, ref=None):
     c = f'''{hero(photo, '', name + ' <em>coming soon</em>', line, full=True, cue=False)}
@@ -467,8 +470,8 @@ def coming_soon(path, name, photo, line, title, desc, ref=None):
 if __name__ == '__main__':
     pol = os.path.join(os.path.dirname(__file__), 'policies')
     home(); accommodation(); conferences(); gallery(); contact()
-    coming_soon(REST, 'Restaurant Onsite', G(3), 'Our restaurant and sports bar page is on its way.',
-                'Restaurant Onsite | Eden | Coming Soon', 'Restaurant and sports bar onsite at Eden, Kimberley. Page coming soon.', ref='our onsite restaurant')
+    coming_soon(REST, 'Restaurant', G(3), 'Our restaurant page is on its way.',
+                'Restaurant | Eden | Coming Soon', 'Restaurant at Eden, Kimberley. Page coming soon.', ref='our restaurant')
     cafe()
     coming_soon(TP, 'Kimberley Trampoline Park', E('play-trampoline-night'), 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
                 'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden, Kimberley. Page coming soon.')
