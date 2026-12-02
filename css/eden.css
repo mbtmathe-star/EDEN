@@ -575,3 +575,6 @@ img[src*="hall-10"]{object-position:50% 60%}
 .pq-feat img.tp-sq{aspect-ratio:1/1;width:100%;max-width:640px;height:auto;margin-left:auto}
 img[src*="cafe-hall"]{object-position:52% 60%}
 img[src*="cafe-day"]{object-position:60% 55%}
+/* flipped two-up: big square picture (whole) left, narrow right */
+.pq-two.flip .r .pq-pic{aspect-ratio:1/1}
+@media (max-width:1023px){.pq-two.flip .r{margin-top:0}.pq-two.flip .l{margin-top:60px}}

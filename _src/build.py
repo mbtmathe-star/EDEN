@@ -248,13 +248,13 @@ FAC = ['Secure, free parking', 'Braai facilities and a BBQ / picnic area', 'A we
        'On-site laundry service', 'A refreshing outdoor pool', 'Restaurant onsite',
        'Wi-Fi throughout the property', 'Kimberley Trampoline Park on site']
 
-def two_up(left, right):
+def two_up(left, right, flip=False):
     """Reference two-up: narrow portrait photo (1/3) beside a wide photo (2/3), equal height."""
     def col(cls, title, sub, text, src, alt, href, label):
         return (f'<div class="{cls}"><a href="{href}" class="pq-pic"><span class="reveal settle">{img(src, alt, w=1280)}</span></a>'
                 f'<div class="pq-txt rv"><h3><a href="{href}">{title}</a></h3><p class="pq-sub">{sub}</p><p>{text}</p>'
                 f'<p class="pq-link"><a href="{href}">{label}</a></p></div></div>')
-    return '<div class="pq-two">' + col('l', *left) + col('r', *right) + '</div>'
+    return f'<div class="pq-two{" flip" if flip else ""}">' + (col('r', *left) + col('l', *right) if flip else col('l', *left) + col('r', *right)) + '</div>'
 
 def home():
     c = f'''{hero(G(7), '', 'A delightful <em>dwelling</em>', 'Lodge, restaurant, conference centre and trampoline park in Kimberley, where comfort and luxury meet exceptional service.', full=True, cls='pq-hero')}
@@ -273,17 +273,16 @@ def home():
   ('Conferences &amp; Events', 'Three venues in Kimberley',
    'Live music in the Dynamic Hall, weddings and celebrations in the Reception Space, and focused meetings in the Professional Meeting Room, with audio-visual, catering and a dedicated team to look after every detail.',
    E('hall-10'), 'A dressed table in the Dynamic Hall at Eden', CONF, 'Enquire on Availability'),
+  ('Eden Caf&eacute;', 'My cup runneth over',
+   'Settle in under the thatch at Eden Caf&eacute;, with timber tables, natural light and a brick fireplace. A relaxed place to meet, unwind and linger.',
+   E('cafe-tables'), 'Tables by the fireplace at Eden Cafe', CAFE, 'Discover Eden Caf&eacute;'))}
+{two_up(
+  ('Kimberley Trampoline Park', 'On the Eden grounds',
+   'Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.',
+   E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', TP, 'Book Jump Session'),
   ('Restaurant Onsite', 'Restaurant &amp; sports bar',
    'A fully stocked bar, a pool table and a menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with the big game on screen and daily specials well worth asking about.',
-   G(30), 'Loaded burger at the restaurant onsite', REST, 'View Menu'))}
-{feature('Eden Caf&eacute;', 'My cup runneth over',
-  'Settle in under the thatch at Eden Caf&eacute;, with timber tables, natural light and a brick fireplace. A relaxed place to meet, unwind and linger.',
-  img(E('cafe-tables'), 'Tables by the fireplace at Eden Cafe', w=1280),
-  (CAFE, 'Discover Eden Caf&eacute;'), pq='season')}
-{feature('Kimberley Trampoline Park', 'On the Eden grounds',
-  'Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.',
-  img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', 'tp-sq', w=1254),
-  (TP, 'Book Jump Session'), pq='suites')}
+   G(30), 'Loaded burger at the restaurant onsite', REST, 'View Menu'), flip=True)}
 </div></section>
 {band(E('garden-dining-2'), 'Take refuge', 'In our greenery, <em>away from the crowds</em>', 'A sparkling pool, a braai area and quiet gardens to come back to at the end of the day.')}
 <section class="sec find"><div class="wrap find-in">
