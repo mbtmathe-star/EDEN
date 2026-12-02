@@ -229,16 +229,25 @@
       var label = Array.prototype.slice.call(btn.childNodes); btn.textContent = 'Sending…';
       msg.className = 'form-msg';
       var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-      fetch('https://formsubmit.co/ajax/contact@welcometoeden.co.za', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(ef), signal: ctl ? ctl.signal : undefined, credentials: 'omit'
+      var sig = ctl ? ctl.signal : undefined, data = {};
+      new FormData(ef).forEach(function (v, k) { data[k] = v; });
+      fetch('/api/enquiry', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: sig
       }).then(function (r) {
+        /* no email key on the server yet: send through FormSubmit */
+        return r.status !== 501 ? r : fetch('https://formsubmit.co/ajax/contact@welcometoeden.co.za', {
+          method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(ef), signal: sig, credentials: 'omit'
+        });
+      }).then(function (r) {
+        if (r.status === 429) throw new Error('rate');
         return r.json().then(function (d2) { if (!r.ok || String(d2.success) === 'false') throw new Error('rejected'); });
       }).then(function () {
         last(Date.now()); ef.reset();
         say('ok', 'Thank you! Your enquiry has been sent and we will contact you shortly.');
       }).catch(function (er) {
         if (window.gtag) window.gtag('event', 'exception', { description: 'enquiry form: ' + er.name, fatal: false });
-        say('err', er.name === 'AbortError'
+        say('err', er.message === 'rate' ? 'Too many enquiries were sent in a short time. Please try again in 10 minutes, or call or WhatsApp us on +27 60 333 9333.'
+          : er.name === 'AbortError'
           ? 'This is taking longer than usual and we cannot confirm your enquiry was sent. Please call or WhatsApp us on +27 60 333 9333.'
           : 'Sorry, your enquiry could not be sent. Please try again, or call or WhatsApp us on +27 60 333 9333.');
       }).then(function () {
