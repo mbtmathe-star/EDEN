@@ -270,10 +270,10 @@
     d.querySelectorAll('.gal-group').forEach(function (g) { gio.observe(g); });
   }
 
-  /* Facebook video: loads only when scrolled near, plays muted once; the button restarts it with sound */
+  /* Facebook video: loads only when scrolled near, plays muted once; visitors use the player's own controls */
   var fv = d.querySelector('.fbv');
   if (fv && 'IntersectionObserver' in window) {
-    var fb = fv.querySelector('button'), pl = null, seen = false, started = false, heard = false;
+    var pl = null, seen = false, started = false, ended = false;
     var begin = function () { if (pl && seen && !started) { started = true; pl.mute(); pl.play(); } };
     var loadSdk = function () {
       if (window.FB) return;
@@ -281,12 +281,11 @@
         FB.init({ xfbml: true, version: 'v21.0' });
         FB.Event.subscribe('xfbml.ready', function (m) {
           if (m.type !== 'video') return;
-          pl = m.instance; fb.hidden = false;
-          pl.subscribe('finishedPlaying', function () { fb.hidden = false; fb.textContent = 'Replay'; });
+          pl = m.instance; pl.subscribe('finishedPlaying', function () { ended = true; });
           begin();
         });
       };
-      /* let Facebook's player start by itself and switch sound on after the tap */
+      /* let Facebook's player start by itself */
       new MutationObserver(function (_, o) {
         var f = fv.querySelector('iframe'); if (!f || /autoplay/.test(f.allow)) return;
         o.disconnect(); f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
@@ -295,16 +294,27 @@
       var sc = d.createElement('script'); sc.src = 'https://connect.facebook.net/en_GB/sdk.js'; sc.async = true; sc.crossOrigin = 'anonymous';
       d.head.appendChild(sc);
     };
-    fb.addEventListener('click', function () {
-      if (!pl) return;
-      heard = true; pl.unmute(); pl.setVolume(1); pl.seek(0); pl.play(); fb.hidden = true;
-    });
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { loadSdk(); o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(fv);
     new IntersectionObserver(function (es) {
-      seen = es[0].isIntersecting; begin();
-      if (!seen && started && !heard && pl) pl.pause(); else if (seen && started && !heard && pl && fb.textContent !== 'Replay') pl.play();
+      seen = es[0].isIntersecting;
+      if (!started) begin();
+      else if (pl && !ended && pl.isMuted()) { if (seen) pl.play(); else pl.pause(); }
     }, { threshold: 0.5 }).observe(fv.querySelector('.fbv-frame'));
   }
+
+  /* hero with several photos: each slides in for 3 seconds, then the next */
+  d.querySelectorAll('.slides').forEach(function (box) {
+    var im = box.querySelectorAll('img'), n = 0;
+    if (im.length < 2) return;
+    setInterval(function () {
+      if (d.hidden) return;
+      var out = im[n], inn = im[n = (n + 1) % im.length];
+      if (!inn.complete) { n = (n - 1 + im.length) % im.length; return; }
+      box.querySelectorAll('.out').forEach(function (x) { x.classList.remove('out'); });
+      inn.style.transition = 'none'; inn.classList.remove('on'); void inn.offsetWidth; inn.style.transition = '';
+      out.classList.remove('on'); out.classList.add('out'); inn.classList.add('on');
+    }, 3000);
+  });
 
   /* seasonal notices hide themselves after their date */
   d.querySelectorAll('[data-until]').forEach(function (n) { if (new Date() > new Date(n.getAttribute('data-until') + 'T23:59:59')) n.hidden = true; });

@@ -179,7 +179,7 @@ def page(path, title, desc, content, hero_img=None, plain=False):
 def hero(src, eyebrow, h1, sub='', full=False, cue=True, cls=''):
     lines = ''.join(f'<span class="ln"><span>{l}</span></span>' for l in re.split(r'\s+(?=<em>)', h1))
     return f'''<section class="hero{'' if full else ' sub'}{(' ' + cls) if cls else ''}">
-{img(src, '', 'hero-img', w=1600, lazy=False)}
+{img(src, '', 'hero-img', w=1600, lazy=False) if isinstance(src, str) else '<div class="slides">' + ''.join(img(x, '', 'hero-img' + (' on' if k == 0 else ''), w=1600, lazy=False) for k, x in enumerate(src)) + '</div>'}
 <div class="hero-c">
 <h1>{lines}</h1>
 {f'<p class="hero-sub">{sub}</p>' if sub else ''}
@@ -469,23 +469,24 @@ def cafe():
     page(CAFE, 'Eden Caf&eacute; | Kimberley', 'Eden Café at Eden Est, Kimberley: your favourite coffee spot by day, your special event space by night.', c, E('cafe-day'))
 
 def fb_video(url, label):
-    """Facebook video, centred: plays muted once when scrolled to, with a tap-for-sound button."""
+    """Facebook video, centred under a heading; plays muted once when scrolled to. Contact buttons below."""
     return f'''<section class="sec fbv" aria-label="{label}"><div class="fbv-in">
+<h2 class="script">Watch this space</h2>
 <div class="fbv-frame"><div class="fb-video" data-href="{url}" data-width="auto" data-show-text="false" data-allowfullscreen="true" data-autoplay="false"></div></div>
-<div class="fbv-ctl"><button class="btn solid" type="button" hidden>Tap for sound</button>
-<a class="link" href="{url}" target="_blank" rel="noopener">Watch on Facebook</a></div>
+<div class="fbv-ctl"><a class="btn solid" href="{url}" target="_blank" rel="noopener">Check Facebook for updates {ARROW}</a><a class="btn" href="tel:{TEL}">Call {TEL_H} {ARROW}</a><a class="btn" href="{WA}">WhatsApp us {ARROW}</a></div>
 </div></section>'''
 
 def coming_soon(path, name, photo, line, title, desc, ref=None, video=''):
-    c = f'''{hero(photo, '', name + ' <em>coming soon</em>', line, full=True, cue=False)}
-{video}
-<section class="sec intro center"><div class="narrow rv">
+    text = '' if video else f'''<section class="sec intro center"><div class="narrow rv">
 <span class="script">Watch this space</span>
 <p class="lead">We are putting the finishing touches to {ref or name}. In the meantime, our team is happy to help with any questions.</p>
 <p style="margin-top:34px"><a class="btn" href="tel:{TEL}">Call {TEL_H} {ARROW}</a> &nbsp; <a class="btn" href="{WA}">WhatsApp us {ARROW}</a></p>
 <p style="margin-top:22px"><a class="link" href="/">Back to Eden</a></p>
-</div></section>{holiday() if path == REST else ''}'''
-    page(path, title, desc, c, photo)
+</div></section>'''
+    c = f'''{hero(photo, '', name + ' <em>coming soon</em>', line, full=True, cue=False)}
+{video}
+{text}{holiday() if path == REST else ''}'''
+    page(path, title, desc, c, photo if isinstance(photo, str) else photo[0])
 
 def not_found():
     c = f"""<section class="sec intro center" style="padding-top:clamp(150px,18vw,230px)"><div class="narrow">
@@ -509,7 +510,7 @@ if __name__ == '__main__':
     coming_soon(REST, 'Restaurant', G(3), 'Our restaurant page is on its way.',
                 'Restaurant | Eden | Coming Soon', 'The restaurant at Eden in Kimberley: hearty grills, ribs and sharing platters in a relaxed, family-friendly setting. Page coming soon; call or WhatsApp us.', ref='our restaurant')
     cafe()
-    coming_soon(TP, 'Kimberley Trampoline Park', E('play-trampoline-night'), 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
+    coming_soon(TP, 'Kimberley Trampoline Park', [E('tp-jump'), E('tp-hoops')], 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
                 'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden: jump sessions, birthday parties and group bookings for the whole family. Coming soon; call or WhatsApp us.', video=fb_video('https://www.facebook.com/reel/1087522283687919', 'Kimberley Trampoline Park announcement video'))
     legal(PRIV, 'Privacy Policy', os.path.join(pol, 'privacy.html'))
     legal(COOK, 'Cookie Policy', os.path.join(pol, 'cookie.html'))
