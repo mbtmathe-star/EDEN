@@ -18,6 +18,8 @@ CONF = '/p13/conferences/conference-and-function-venues-in-kimberley/'
 GAL = '/gallery/'
 CON = '/p3/contact-us/contact-eden-lodge,-restaurant-and-conference-centre/'
 TP = '/trampoline-park/'
+KTP = 'https://www.kimberleytrampolinepark.co.za/'  # the park's own site, where jumps are booked
+KTP_BOOK = KTP + 'book#book'
 CAFE = '/eden-cafe/'
 PRIV = '/p4/privacy-policy.html'
 COOK = '/p4/cookie-policy.html'
@@ -283,8 +285,8 @@ def home():
    'Great coffee, warm hospitality and memorable experiences come together. Your favourite coffee spot by day, your special event space by night.',
    E('cafe-tables'), 'Tables by the fireplace at Eden Cafe', CAFE, 'Discover Eden Caf&eacute;'))}
 <div class="pq-feat season tp-row">
-<div class="pq-pic"><div class="reveal settle">{img(E('trampoline-coming-soon'), 'Kimberley Trampoline Park, coming soon', w=1254)}</div></div>
-<div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Coming Soon</a></p>
+<div class="pq-pic"><div class="reveal settle">{img(E('tp-jump'), 'Kimberley Trampoline Park', w=1080)}</div></div>
+<div class="pq-txt rv d1"><h3><a href="{TP}">Kimberley Trampoline Park</a></h3><p class="pq-sub">On the Eden grounds</p><p>Bounce, play and celebrate. Jump sessions, birthday parties and group visits for the whole family, just a few steps from the lodge and the restaurant.</p><p class="pq-link"><a href="{TP}">Now Open</a></p>
 <div class="mini"><div class="mini-top"><a href="{REST}">{img(G(30), 'Loaded burger at the restaurant', w=640)}</a><div><h3><a href="{REST}">Restaurant</a></h3><p class="pq-sub">On the Eden grounds</p></div></div>
 <p>A menu of hearty grills, ribs and generous sharing platters. Relaxed and family-friendly, with daily specials well worth asking about.</p><p class="pq-link"><a href="{REST}">Coming Soon</a></p></div></div>
 </div>
@@ -476,6 +478,22 @@ def fb_video(url, label):
 <div class="fbv-ctl"><a class="btn solid" href="{url}" target="_blank" rel="noopener">Check Facebook for updates {ARROW}</a><a class="btn" href="tel:{TEL}">Call {TEL_H} {ARROW}</a><a class="btn" href="{WA}">WhatsApp us {ARROW}</a></div>
 </div></section>'''
 
+def trampoline():
+    """Trampoline Park: open, with the park's details; jumps are booked on the park's own site."""
+    c = f'''{hero([E('tp-jump'), E('tp-hoops')], '', 'Kimberley Trampoline Park <em>now open</em>', 'One-hour jumps for R100 per jumper, on the Eden grounds.', full=True, cue=False)}
+<section class="sec intro center"><div class="narrow rv">
+<span class="script">We&rsquo;re open</span>
+<p class="lead">Trampolines wall to wall, a foam pit, a climbing wall, a sticky wall and slam-dunk courts. Fun for kids, teens and adults, on weekends and in the school holidays.</p>
+<p style="margin-top:26px"><strong>Holiday opening hours</strong><br>Tue&ndash;Thu 10:00&ndash;18:00 &middot; Fri&ndash;Sat 09:00&ndash;21:00 &middot; Sun 11:00&ndash;18:00 &middot; Closed Mon</p>
+<p style="margin-top:18px">Every jumper needs park grip socks (R40 a pair) and a signed waiver. Birthday parties and groups: WhatsApp us on {TEL_H}.</p>
+<div class="fbv-ctl"><a class="btn solid" href="{KTP_BOOK}" target="_blank" rel="noopener">Book your jump {ARROW}</a><a class="btn" href="{KTP}" target="_blank" rel="noopener">Visit the Trampoline Park website {ARROW}</a><a class="btn" href="{WA}">WhatsApp us {ARROW}</a></div>
+</div></section>
+<section class="sec fbv" aria-label="Kimberley Trampoline Park video"><div class="fbv-in">
+<div class="fbv-frame"><div class="fb-video" data-href="https://www.facebook.com/reel/1087522283687919" data-width="auto" data-show-text="false" data-allowfullscreen="true" data-autoplay="false"></div></div>
+<div class="fbv-ctl"><a class="btn" href="https://www.facebook.com/reel/1087522283687919" target="_blank" rel="noopener">Check Facebook for updates {ARROW}</a></div>
+</div></section>'''
+    page(TP, 'Kimberley Trampoline Park | Now Open at Eden', 'Kimberley Trampoline Park at Eden is open: one-hour jumps for R100 per jumper, foam pit, climbing wall, sticky wall and slam-dunk courts. Book online.', c, E('tp-jump'))
+
 def coming_soon(path, name, photo, line, title, desc, ref=None, video=''):
     text = '' if video else f'''<section class="sec intro center"><div class="narrow rv">
 <span class="script">Watch this space</span>
@@ -510,8 +528,7 @@ if __name__ == '__main__':
     coming_soon(REST, 'Restaurant', G(3), 'Our restaurant page is on its way.',
                 'Restaurant | Eden | Coming Soon', 'The restaurant at Eden in Kimberley: hearty grills, ribs and sharing platters in a relaxed, family-friendly setting. Page coming soon; call or WhatsApp us.', ref='our restaurant')
     cafe()
-    coming_soon(TP, 'Kimberley Trampoline Park', [E('tp-jump'), E('tp-hoops')], 'Jump sessions, parties and group bookings, opening soon on the Eden grounds.',
-                'Kimberley Trampoline Park | Coming Soon', 'Kimberley Trampoline Park at Eden: jump sessions, birthday parties and group bookings for the whole family. Coming soon; call or WhatsApp us.', video=fb_video('https://www.facebook.com/reel/1087522283687919', 'Kimberley Trampoline Park announcement video'))
+    trampoline()
     legal(PRIV, 'Privacy Policy', os.path.join(pol, 'privacy.html'))
     legal(COOK, 'Cookie Policy', os.path.join(pol, 'cookie.html'))
     legal(BOOKP, 'Booking Policy', os.path.join(pol, 'booking.html'), 'Accommodation: Booking, Payment &amp; House Rules')

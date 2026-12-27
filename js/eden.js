@@ -97,7 +97,7 @@
     bf.querySelectorAll('input[type=date]').forEach(function (i) { i.min = today; });
     bf.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (kind.value === 'Trampoline Park') { location.href = '/trampoline-park/'; return; }
+      if (kind.value === 'Trampoline Park') { location.href = 'https://www.kimberleytrampolinepark.co.za/book#book'; return; }
       var q = new URLSearchParams();
       ['kind', 'arrive', 'depart', 'guests'].forEach(function (n) {
         var el = bf.querySelector('[name=' + n + ']'); if (el && el.value && el.offsetParent !== null) q.set(n, el.value);
