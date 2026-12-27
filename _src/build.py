@@ -17,9 +17,9 @@ REST = '/restaurant/'
 CONF = '/p13/conferences/conference-and-function-venues-in-kimberley/'
 GAL = '/gallery/'
 CON = '/p3/contact-us/contact-eden-lodge,-restaurant-and-conference-centre/'
-TP = '/trampoline-park/'
 KTP = 'https://www.kimberleytrampolinepark.co.za/'  # the park's own site, where jumps are booked
 KTP_BOOK = KTP + 'book#book'
+TP = KTP  # Trampoline Park links go straight to the park's site; /trampoline-park/ redirects there (vercel.json)
 CAFE = '/eden-cafe/'
 PRIV = '/p4/privacy-policy.html'
 COOK = '/p4/cookie-policy.html'
@@ -478,22 +478,6 @@ def fb_video(url, label):
 <div class="fbv-ctl"><a class="btn solid" href="{url}" target="_blank" rel="noopener">Check Facebook for updates {ARROW}</a><a class="btn" href="tel:{TEL}">Call {TEL_H} {ARROW}</a><a class="btn" href="{WA}">WhatsApp us {ARROW}</a></div>
 </div></section>'''
 
-def trampoline():
-    """Trampoline Park: open, with the park's details; jumps are booked on the park's own site."""
-    c = f'''{hero([E('tp-jump'), E('tp-hoops')], '', 'Kimberley Trampoline Park <em>now open</em>', 'One-hour jumps for R100 per jumper, on the Eden grounds.', full=True, cue=False)}
-<section class="sec intro center"><div class="narrow rv">
-<span class="script">We&rsquo;re open</span>
-<p class="lead">Trampolines wall to wall, a foam pit, a climbing wall, a sticky wall and slam-dunk courts. Fun for kids, teens and adults, on weekends and in the school holidays.</p>
-<p style="margin-top:26px"><strong>Holiday opening hours</strong><br>Tue&ndash;Thu 10:00&ndash;18:00 &middot; Fri&ndash;Sat 09:00&ndash;21:00 &middot; Sun 11:00&ndash;18:00 &middot; Closed Mon</p>
-<p style="margin-top:18px">Every jumper needs park grip socks (R40 a pair) and a signed waiver. Birthday parties and groups: WhatsApp us on {TEL_H}.</p>
-<div class="fbv-ctl"><a class="btn solid" href="{KTP_BOOK}" target="_blank" rel="noopener">Book your jump {ARROW}</a><a class="btn" href="{KTP}" target="_blank" rel="noopener">Visit the Trampoline Park website {ARROW}</a><a class="btn" href="{WA}">WhatsApp us {ARROW}</a></div>
-</div></section>
-<section class="sec fbv" aria-label="Kimberley Trampoline Park video"><div class="fbv-in">
-<div class="fbv-frame"><div class="fb-video" data-href="https://www.facebook.com/reel/1087522283687919" data-width="auto" data-show-text="false" data-allowfullscreen="true" data-autoplay="false"></div></div>
-<div class="fbv-ctl"><a class="btn" href="https://www.facebook.com/reel/1087522283687919" target="_blank" rel="noopener">Check Facebook for updates {ARROW}</a></div>
-</div></section>'''
-    page(TP, 'Kimberley Trampoline Park | Now Open at Eden', 'Kimberley Trampoline Park at Eden is open: one-hour jumps for R100 per jumper, foam pit, climbing wall, sticky wall and slam-dunk courts. Book online.', c, E('tp-jump'))
-
 def coming_soon(path, name, photo, line, title, desc, ref=None, video=''):
     text = '' if video else f'''<section class="sec intro center"><div class="narrow rv">
 <span class="script">Watch this space</span>
@@ -519,7 +503,7 @@ def not_found():
     open('404.html', 'w', encoding='utf8', newline='\n').write(f)
 
 def sitemap():
-    urls = [HOME, ACC, REST, CAFE, CONF, TP, GAL, CON, BOOKP, PRIV, COOK]
+    urls = [HOME, ACC, REST, CAFE, CONF, GAL, CON, BOOKP, PRIV, COOK]
     open('sitemap.xml', 'w', encoding='utf8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 
 if __name__ == '__main__':
@@ -528,7 +512,6 @@ if __name__ == '__main__':
     coming_soon(REST, 'Restaurant', G(3), 'Our restaurant page is on its way.',
                 'Restaurant | Eden | Coming Soon', 'The restaurant at Eden in Kimberley: hearty grills, ribs and sharing platters in a relaxed, family-friendly setting. Page coming soon; call or WhatsApp us.', ref='our restaurant')
     cafe()
-    trampoline()
     legal(PRIV, 'Privacy Policy', os.path.join(pol, 'privacy.html'))
     legal(COOK, 'Cookie Policy', os.path.join(pol, 'cookie.html'))
     legal(BOOKP, 'Booking Policy', os.path.join(pol, 'booking.html'), 'Accommodation: Booking, Payment &amp; House Rules')
